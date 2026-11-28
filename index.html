@@ -109,10 +109,6 @@
     background:radial-gradient(34vw 26vw at var(--gx1) var(--gy1),rgba(var(--rl),.12),transparent 70%),radial-gradient(34vw 26vw at var(--gx3) var(--gy3),rgba(var(--rr),.11),transparent 70%)}
   .hero::before{content:"";position:absolute;width:70vw;height:55vw;right:-22vw;top:-22vw;background:radial-gradient(closest-side,rgba(var(--w1),.7),transparent);z-index:-2}
   .hero::after{content:"";position:absolute;width:55vw;height:45vw;left:-24vw;top:-14vw;background:radial-gradient(closest-side,rgba(var(--w2),.3),transparent);z-index:-2}
-  .hz-host{position:absolute;inset:0;z-index:-1;pointer-events:none}
-  /* grano a resolución completa sobre el resplandor: rompe el bandeo del degradado */
-  .hz-host::after,.hz-stage::after,.hz-static::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
-  .hz-host canvas,.hz-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
   .ring{position:absolute;left:50%;top:44%;width:min(62vw,560px);aspect-ratio:1;transform:translate(-50%,-50%);border:1px solid rgba(231,182,176,.12);border-radius:50%;z-index:-1}
   .ring::before,.ring::after{content:"";position:absolute;border-radius:50%}
   .ring::before{inset:9%;border:1px dashed rgba(231,182,176,.14)}
@@ -171,20 +167,6 @@
   .tone-f{--tone:var(--ember);--tone-2:#FFB27A}
   .tone-a{--tone:var(--jade);--tone-2:#B8F0E0}
 
-  /* ---------- Horizonte (transicion de seccion) ---------- */
-  .hz-gap{height:0;position:relative;pointer-events:none}
-  .hz-gap.static{overflow:hidden}
-  .hz-static{position:absolute;inset:0}
-  .hz-static canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-  .hz-stage{position:fixed;inset:0;z-index:50;pointer-events:none;visibility:hidden}
-  .hz-stage canvas{position:absolute;inset:0;width:100%;height:100%}
-  .hz-label{position:absolute;left:0;right:0;top:50%;margin-top:-50px;z-index:2;display:flex;flex-direction:column;align-items:center;gap:14px;opacity:0;text-align:center;will-change:opacity,transform}
-  .hz-roman{font:italic 400 clamp(54px,7vw,92px)/1 var(--serif);background:var(--foil);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;padding:0 .1em}
-  .hz-name{font:500 12px/1 var(--mono);letter-spacing:.34em;text-transform:uppercase;color:rgba(244,231,229,.78);padding-left:.34em}
-  /* resplandor plano que queda sobre la seccion siguiente */
-  .s2::before,.s3::before{content:"";position:absolute;left:0;right:0;top:0;height:min(46vh,420px);pointer-events:none;z-index:0}
-  .s2::before{background:radial-gradient(70% 100% at 50% 0%,rgba(var(--sun1),.13),transparent 72%)}
-  .s3::before{background:radial-gradient(70% 100% at 50% 0%,rgba(var(--sun2),.13),transparent 72%)}
   .sec > *{position:relative;z-index:1}
 
   /* ---------- Capitulo II: volumenes ---------- */
@@ -209,7 +191,6 @@
   .art svg{position:absolute;inset:0;width:100%;height:100%}
   .p-copy{position:relative}
   .p-copy::before{content:attr(data-n);position:absolute;left:-.04em;bottom:calc(100% - .1em);z-index:-1;font:italic 400 clamp(130px,17vw,240px)/1 var(--serif);color:transparent;-webkit-text-stroke:1px color-mix(in srgb,var(--tone) 17%,transparent);pointer-events:none;white-space:nowrap;transition:opacity 1.6s var(--ease-ed)}
-  .js .sec:not(.settled) .p-copy::before,.js .sec:not(.settled) .plate::before,.js .sec:not(.settled) .plate::after{opacity:0}
   .plate::before,.plate::after{transition:opacity 1.6s var(--ease-ed) .3s}
   .tag{font:500 12px/1.6 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--tone)}
   .tag::before{content:"";display:block;width:48px;height:1px;background:var(--tone);margin-bottom:18px}
@@ -313,9 +294,8 @@
 <main id="contenido">
 
   <!-- ============ I · Presentación ============ -->
-  <section class="sec s1 settled" id="presentacion" data-bg="16 9 13" data-fg="244 217 212" data-body="205 183 186" data-muted="185 157 162" aria-label="Presentación de Triveni">
+  <section class="sec s1" id="presentacion" data-bg="16 9 13" data-fg="244 217 212" data-body="205 183 186" data-muted="185 157 162" aria-label="Presentación de Triveni">
     <div class="hero" id="inicio">
-      <div class="hz-host" id="heroHz" aria-hidden="true"></div>
       <div class="ring" aria-hidden="true"></div>
       <svg class="rivers" aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="none" fill="none" stroke-linecap="round">
         <path class="rv-n" d="M-40 80C60 420 260 790 720 858"/>
@@ -357,8 +337,6 @@
       </div>
     </div>
   </section>
-
-  <div class="hz-gap" data-next="volumenes" data-roman="II" data-title="Los volúmenes" data-round="1" data-reach="1" data-length="0.9" aria-hidden="true"></div>
 
   <!-- ============ II · Los volúmenes ============ -->
   <section class="sec s2" id="volumenes" aria-labelledby="vol-title">
@@ -451,8 +429,6 @@
     </article>
   </section>
 
-  <div class="hz-gap" data-next="club" data-roman="III" data-title="El departamento" data-round="1.1" data-reach="1" data-length="0.9" aria-hidden="true"></div>
-
   <!-- ============ III · El departamento ============ -->
   <section class="sec s3" id="club" data-bg="22 11 24" data-fg="246 222 226" data-body="210 188 198" data-muted="182 158 172" data-at="1.05" data-span=".3" aria-labelledby="club-title">
     <div class="dept">
@@ -503,7 +479,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://unpkg.com/lenis@1/dist/lenis.min.js"></script>
-<script src="assets/horizon.js"></script>
 <script src="assets/blend.js"></script>
 <script src="assets/goo.js"></script>
 <script>
@@ -530,31 +505,23 @@
     requestAnimationFrame(step);
   }
 
-  // Revelados. Dentro de una seccion con transicion, nada aparece hasta que se asiente.
+  // Revelados al entrar en pantalla.
   var targets = document.querySelectorAll('.rv, .rise, .art, h1.brand');
   var held = [];
   function show(t){ if(window.TvT && TvT.holding){ held.push(t); return; } (t._rv || t).classList.add('in'); var c = t.querySelector && t.querySelector('[data-count]'); if(c) count(c); else if(t.hasAttribute && t.hasAttribute('data-count')) count(t); }
   if(reduceMotion || !('IntersectionObserver' in window)){
     targets.forEach(function(t){ t.classList.add('in'); });
   } else {
-    var pending = [];
     var io = new IntersectionObserver(function(entries){
       entries.forEach(function(en){
         if(!en.isIntersecting) return;
-        var sec = en.target.closest('.sec');
         io.unobserve(en.target);
-        if(sec && !sec.classList.contains('settled')) pending.push({ t: en.target, sec: sec });
-        else show(en.target);
+        show(en.target);
       });
     }, { threshold: .15, rootMargin: '0px 0px -6% 0px' });
     targets.forEach(function(t){
       // el clip-path del propio elemento anula la interseccion: se observa su contenedor
       if(t.classList.contains('art')){ var host = t.parentNode; host._rv = t; io.observe(host); } else io.observe(t);
-    });
-    document.addEventListener('hz:settled', function(ev){
-      var sec = ev.detail, rest = [];
-      pending.forEach(function(p){ if(p.sec === sec) show(p.t); else rest.push(p); });
-      pending = rest;
     });
   }
 
@@ -602,7 +569,6 @@
   });
 
   if(window.TvT) TvT.onTitles(function(){ var q = held; held = []; q.forEach(show); });
-  if(window.Horizon) window.Horizon.init();
   if(window.PaletteBlend) window.PaletteBlend.init();
 })();
 </script>
