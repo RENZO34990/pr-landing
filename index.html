@@ -21,6 +21,7 @@
 <link rel="stylesheet" href="assets/fonts/cormorant-garamond.css">
 <link rel="stylesheet" href="assets/fonts/dm-sans.css">
 <link rel="stylesheet" href="assets/fonts/ibm-plex-mono.css">
+<link rel="stylesheet" href="assets/fonts/noto-serif-jp-sub.css">
 <script src="assets/palette.js"></script>
 <script src="assets/transiciones.js" data-ink="#10090D"></script>
 <script>document.documentElement.classList.add('js');</script>
@@ -29,7 +30,7 @@
     --bg:16,9,13; --fg:244,217,212; --bd:205,183,186; --mu:185,157,162; --ink:rgb(var(--bg)); --ink-2:#180D13; --wine:#401522; --wine-2:#642638;
     --rose:#B95F76; --rose-light:#E7B6B0; --text:rgb(var(--fg)); --title:rgb(var(--fg)); --copy:rgb(var(--bd)); --muted:rgb(var(--mu));
     --line:rgba(231,182,176,.2); --line-strong:rgba(231,182,176,.5);
-    --serif:'Cormorant Garamond',Georgia,serif; --sans:'DM Sans',Arial,sans-serif; --mono:'IBM Plex Mono',monospace;
+    --serif:'Cormorant Garamond',Georgia,serif; --sans:'DM Sans',Arial,sans-serif; --mono:'IBM Plex Mono',monospace; --kj:'Noto Serif JP Sub','Noto Serif CJK JP','Hiragino Mincho ProN','Yu Mincho',serif;
     --ease-ui:cubic-bezier(0.16,1,0.3,1); --ease-ed:cubic-bezier(0.22,1,0.36,1);
     --gutter:clamp(20px,5vw,84px);
     --gold:#E4B65F; --ember:#E8803F; --jade:#5DB5A4; --vermilion:#D9533A;
@@ -91,16 +92,16 @@
   @media (max-width:980px){.chap{display:none}}
 
   /* ---------- Revelados ---------- */
-  .js .rv{opacity:0;transform:translateY(18px);transition:opacity 1s var(--ease-ed),transform 1s var(--ease-ed);transition-delay:var(--d,0s)}
+  .js .rv{opacity:0;transform:translateY(18px);transition:opacity 1.35s var(--ease-ed),transform 1.35s var(--ease-ed);transition-delay:var(--d,0s)}
   .js .rv.in{opacity:1;transform:none}
   .js .mask{display:inline-block;overflow:hidden;vertical-align:top;padding:.06em 0 .12em}
   .js .mask > span{display:inline-block;transform:translateY(112%);transition:transform 1.3s var(--ease-ed);transition-delay:var(--d,0s)}
   .js .in .mask > span,.js .mask.in > span{transform:none}
   .rise{display:block}
   .js .rise{overflow:hidden;padding:.1em 0 .16em;margin:-.1em 0 -.16em}
-  .js .rise > .ri{display:block;transform:translateY(112%);transition:transform 1.4s var(--ease-ed);transition-delay:var(--d,0s)}
+  .js .rise > .ri{display:block;transform:translateY(112%);transition:transform 1.8s var(--ease-ed);transition-delay:var(--d,0s)}
   .js .rise.in > .ri{transform:none}
-  .js .art{clip-path:inset(0 100% 0 0);transition:clip-path 1.6s var(--ease-ed)}
+  .js .art{clip-path:inset(0 100% 0 0);transition:clip-path 2.1s var(--ease-ed)}
   .js .art.in{clip-path:inset(0 0 0 0)}
   .js .art svg{transform:scale(1.08);transition:transform 1.9s var(--ease-ed)}
   .js .art.in svg{transform:none}
@@ -126,6 +127,18 @@
   .cta .arr{display:inline-block;transition:transform .3s var(--ease-ui)}
   .cta:active{transform:scale(0.97)}
   @media (hover:hover){.cta:hover{color:#fff;border-color:var(--rose-light)}.cta:hover .arr{transform:translateX(6px)}}
+
+  /* ---------- Lenguaje asiático: shoji, sellos, kanji ---------- */
+  .sec::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(var(--fg),.055) 1px,transparent 1px) var(--gutter) 0/calc((100% - 2 * var(--gutter)) / 6) 100% repeat-x}
+  .kj{font-family:var(--kj);font-weight:300;font-style:normal}
+  .seal{display:inline-grid;place-items:center;aspect-ratio:1;background:var(--tone,var(--rose));color:#10090D;font:400 24px/1 var(--kj);transform:rotate(-3deg);box-shadow:inset 0 0 0 1px rgba(0,0,0,.22),0 6px 22px rgba(0,0,0,.35)}
+  .art > .seal{position:absolute;right:clamp(14px,2vw,28px);bottom:clamp(14px,2vw,28px);width:clamp(42px,4.4vw,60px);font-size:clamp(23px,2.5vw,34px);z-index:2;opacity:.95}
+  .seal.sm{width:36px;font-size:20px}
+  .chap-head .kj{font-size:clamp(22px,2vw,30px);line-height:1;color:rgb(var(--acc))}
+  .hero-kj{position:absolute;right:var(--gutter);top:clamp(128px,17vh,190px);z-index:1;display:flex;flex-direction:column;align-items:center;gap:18px;pointer-events:none}
+  .hero-kj span{writing-mode:vertical-rl;font:300 clamp(20px,1.9vw,30px)/1 var(--kj);letter-spacing:.7em;color:rgba(251,227,223,.88);padding-top:.7em}
+  .hero-kj::after{content:"";width:1px;height:clamp(36px,6vh,64px);background:linear-gradient(rgba(251,227,223,.7),transparent)}
+  .hero-top .kjs{font-family:var(--kj);font-weight:300;letter-spacing:.5em;font-size:14px;margin-right:-.5em}
 
   /* ---------- I · Hero ---------- */
   .hero{min-height:100dvh;display:flex;flex-direction:column;justify-content:space-between;padding:92px var(--gutter) clamp(18px,3.4vh,40px);isolation:isolate;position:relative;overflow:hidden;
@@ -223,14 +236,14 @@
   .p-forja .p-copy h2{font-size:clamp(96px,19.5vw,340px);position:relative;z-index:4}
   .project.p-forja .p-copy h2.rise{margin-right:clamp(-320px,-20vw,-24px)}
 
-  .p-alma{position:relative;min-height:min(104dvh,980px);display:grid;align-items:end;margin-top:clamp(24px,4vw,56px);overflow:hidden;isolation:isolate}
-  .p-alma .art{position:absolute;inset:0;aspect-ratio:auto;z-index:-1}
-  .p-alma .art::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(var(--bg),.94) 4%,rgba(var(--bg),.2) 62%,rgba(var(--bg),.5))}
-  .p-alma .wrap{width:100%;display:block;padding-top:clamp(140px,20vw,280px);padding-bottom:clamp(48px,7vw,100px)}
-  .p-alma .idx{margin-bottom:22px}
-  .p-alma .p-copy{max-width:none}
-  .p-alma .p-copy h2{font-size:clamp(84px,19vw,340px);margin-bottom:.12em}
-  .p-alma .p-copy .p-info{max-width:46ch;margin-left:clamp(0px,2vw,34px)}
+  .p-alma{background:radial-gradient(60% 50% at 100% 50%,rgba(93,181,164,.12),transparent 70%)}
+  .p-alma .idx{grid-column:1 / 13;grid-row:1}
+  .p-alma .plate{grid-column:1 / 6;grid-row:2 / 4;margin-top:clamp(0px,10vh,120px)}
+  .p-alma .art{aspect-ratio:1/1}
+  .p-alma .p-copy{grid-column:6 / 13;grid-row:2 / 4;align-self:center}
+  .project.p-alma .p-copy h2.rise{font-size:clamp(84px,16.4vw,290px);margin-left:clamp(-260px,-12vw,-24px)}
+  .p-alma .p-copy .body,.p-alma .p-copy .status,.p-alma .p-copy .meta,.p-alma .p-copy .cta{margin-left:clamp(0px,2vw,34px)}
+  .p-alma .p-copy .cta{display:inline-flex}
 
   /* ---------- III · El departamento ---------- */
   .dept{padding:clamp(88px,12vw,200px) 0 0}
@@ -238,9 +251,9 @@
   .caps-intro .display{grid-column:1 / 9}
   .caps-intro .eyebrow{grid-column:9 / 13;justify-self:end;text-align:right;align-self:start;padding-top:1.2em}
   .caps-list{list-style:none;border-top:1px solid var(--line)}
-  .cap{position:relative;display:grid;grid-template-columns:minmax(36px,.5fr) minmax(0,6.4fr) minmax(0,3.6fr);gap:clamp(12px,2.4vw,40px);align-items:baseline;padding:clamp(22px,3.2vw,44px) 0;border-bottom:1px solid var(--line);transition:opacity .5s var(--ease-ed)}
+  .cap{position:relative;display:grid;grid-template-columns:minmax(48px,.5fr) minmax(0,6.4fr) minmax(0,3.6fr);gap:clamp(12px,2.4vw,40px);align-items:baseline;padding:clamp(22px,3.2vw,44px) 0;border-bottom:1px solid var(--line);transition:opacity .5s var(--ease-ed)}
   .cap::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:var(--rivers);transform:scaleX(0);transform-origin:left;transition:transform .9s var(--ease-ed)}
-  .cap-n{font:500 11px/1 var(--mono);letter-spacing:.2em;color:rgb(var(--acc))}
+  .cap-n{font:400 clamp(28px,3vw,44px)/1 var(--kj);color:rgb(var(--acc))}
   .cap-t{font:300 clamp(30px,5.4vw,92px)/1 var(--sans);letter-spacing:-.04em;color:var(--title);transition:transform .7s var(--ease-ui)}
   .cap-t em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
   .cap-d{color:var(--muted);font-size:15px;max-width:38ch;text-wrap:pretty}
@@ -288,6 +301,7 @@
   .foot-col a{color:var(--text);width:max-content;transition:color .25s var(--ease-ui)}
   @media (hover:hover){.foot-col a:hover{color:var(--rose-light)}}
   .foot-mark{width:max-content;font:300 clamp(64px,29.2vw,560px)/.8 var(--sans);letter-spacing:-.06em;text-transform:uppercase;margin:clamp(40px,7vw,110px) 0 0 -.04em;white-space:nowrap;background:var(--rivers);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;padding-bottom:.08em;opacity:.92}
+  .foot-bot .kj{letter-spacing:.5em;font-size:15px;color:var(--text)}
   .foot-bot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:22px;font:400 12px/1.7 var(--mono);letter-spacing:.1em;color:var(--muted)}
 
   /* ---------- Responsive ---------- */
@@ -304,7 +318,11 @@
     .gp{min-height:0}
     .project .wrap{display:block}
     .p-nalanda .p-copy,.p-forja .p-copy{padding-top:28px}
-    .project.p-nalanda .p-copy h2.rise,.project.p-forja .p-copy h2.rise{margin-left:0;margin-right:0}
+    .project.p-nalanda .p-copy h2.rise,.project.p-forja .p-copy h2.rise,.project.p-alma .p-copy h2.rise{margin-left:0;margin-right:0}
+    .project.p-alma .p-copy h2.rise{font-size:clamp(72px,13.6vw,240px)}
+    .p-alma .plate{margin-top:0}
+    .p-alma .p-copy{padding-top:28px}
+    .p-alma .p-copy .body,.p-alma .p-copy .status,.p-alma .p-copy .meta{margin-left:0}
     .p-forja .p-copy h2{font-size:clamp(72px,13.6vw,240px)}
     .p-nalanda .p-copy .body,.p-nalanda .p-copy .status,.p-nalanda .p-copy .meta{margin-left:0}
     .p-forja .plate{margin-top:0;order:-1}
@@ -312,7 +330,6 @@
     .p-forja .idx{order:-2}
     .p-forja .p-copy{order:2}
     .art{aspect-ratio:4/3}
-    .p-alma .p-copy .p-info{margin-left:0}
     .topbar{height:60px}
     .nav a.opt{display:none}
     .caps-intro .display{grid-column:1 / 13}
@@ -368,7 +385,8 @@
   <section class="sec s1" id="presentacion" data-bg="16 9 13" data-fg="244 217 212" data-body="205 183 186" data-muted="185 157 162" aria-label="Presentación de Triveni">
     <div class="hero" id="inicio">
       <canvas class="hero-gl" id="heroGl" aria-hidden="true"></canvas>
-      <p class="hero-top rv"><span>Club Kongzhi UNMSM</span><span>Asia-Pacífico<i></i>Vol. I · II · III</span></p>
+      <p class="hero-top rv"><span>Club Kongzhi UNMSM</span><span><b class="kjs" aria-hidden="true">中日韓</b><i></i>Asia-Pacífico</span></p>
+      <p class="hero-kj rv" style="--d:.9s" aria-hidden="true"><span>亜細亜</span></p>
       <p class="hero-line rv" style="--d:.5s">El pasado que inspira.<br>El conocimiento que trasciende.</p>
       <div>
         <h1 class="brand" id="brand-title" aria-label="Triveni">
@@ -383,7 +401,7 @@
 
     <div class="what" id="triveni">
       <div class="wrap wide">
-        <div class="chap-head rv"><span class="roman foil" aria-hidden="true">I</span><span class="rule" aria-hidden="true"></span><span class="name">Presentación</span></div>
+        <div class="chap-head rv"><span class="roman foil" aria-hidden="true">I</span><span class="rule" aria-hidden="true"></span><span class="name">Presentación</span><span class="kj" aria-hidden="true">一</span></div>
         <h2 class="statement scrub" id="what-title">Tres ríos que se unen en <em>uno.</em> Entender Asia exige volver a sus fuentes.</h2>
         <div class="what-grid">
           <p class="eyebrow rv">Qué es Triveni</p>
@@ -410,7 +428,7 @@
   <section class="sec s2" id="volumenes" aria-labelledby="vol-title">
     <div class="vol-head" id="proyectos" data-bg="23 16 9" data-fg="247 232 204" data-body="214 198 166" data-muted="178 160 128" data-at="1.05" data-span=".3">
       <div class="wrap wide">
-        <div class="chap-head rv"><span class="roman foil" aria-hidden="true">II</span><span class="rule" aria-hidden="true"></span><span class="name">Los volúmenes</span></div>
+        <div class="chap-head rv"><span class="roman foil" aria-hidden="true">II</span><span class="rule" aria-hidden="true"></span><span class="name">Los volúmenes</span><span class="kj" aria-hidden="true">二</span></div>
         <h2 class="display rise" id="vol-title"><span class="ri">Tres maneras de leer <em>Asia</em></span></h2>
         <p class="lede rv" style="--d:.12s">Cada proyecto tiene su propia voz y su propio diseño. Comparten una regla: toda afirmación remite a una fuente.</p>
       </div>
@@ -433,7 +451,7 @@
             <path d="M300 30v-12M300 122v-30" stroke-opacity=".35"/>
           </svg>
         </div>
-      </div><a class="plate-link" data-cursor="Entrar" href="https://renzo34990.github.io/gengis-biblioteca/index.html?desde=triveni" aria-label="Entrar a Nalanda" tabindex="-1"></a></figure>
+      <span class="seal" aria-hidden="true">典</span></div><a class="plate-link" data-cursor="Entrar" href="https://renzo34990.github.io/gengis-biblioteca/index.html?desde=triveni" aria-label="Entrar a Nalanda" tabindex="-1"></a></figure>
         <div class="p-copy">
           <p class="tag rv">Volumen I / Biblioteca</p>
           <h2 id="nalanda-title" class="rise" style="--d:.06s"><span class="ri">Nalanda</span></h2>
@@ -468,35 +486,36 @@
             <path d="M0 330h600" stroke-opacity=".7"/>
           </svg>
         </div>
-      </div><a class="plate-link" data-cursor="Entrar" href="https://renzo34990.github.io/forja-guerra/" aria-label="Ver el prototipo de Forja" tabindex="-1"></a></figure>
+      <span class="seal" aria-hidden="true">鍛</span></div><a class="plate-link" data-cursor="Entrar" href="https://renzo34990.github.io/forja-guerra/" aria-label="Ver el prototipo de Forja" tabindex="-1"></a></figure>
       </div>
     </article>
 
-    <article class="p-alma tone-a" id="alma" data-bg="8 21 21" data-fg="226 247 239" data-body="178 208 200" data-muted="140 176 168" data-at=".55" data-span=".6" aria-labelledby="alma-title">
-      <div class="art" aria-hidden="true">
-      <div class="art-par">
-        <svg viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" fill="none" stroke="url(#gA)" stroke-width="1.2">
-          <defs><linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B8F0E0"/><stop offset="1" stop-color="#4FA898"/></linearGradient>
-          <radialGradient id="sA" cx="50%" cy="46%" r="52%"><stop offset="0" stop-color="#3F9C8B" stop-opacity=".62"/><stop offset="1" stop-color="#10090D" stop-opacity="0"/></radialGradient></defs>
-          <rect width="1200" height="700" fill="#081412" stroke="none"/>
-          <rect width="1200" height="700" fill="url(#sA)" stroke="none"/>
-          <circle cx="840" cy="300" r="230" stroke-opacity=".5"/>
-          <circle cx="840" cy="300" r="170" stroke-opacity=".7"/>
-          <g transform="translate(840 300) scale(7.4) translate(-16 -16)" stroke-width=".17" stroke-linejoin="round" stroke-linecap="round"><path d="M16 5C22.4 9.4 22.4 17 16 22.4C9.6 17 9.6 9.4 16 5Z"/><path d="M14.2 21.6C9.4 20.6 6.4 17.2 6.2 12.2C11.2 12.4 14.4 15.6 14.2 21.6Z"/><path d="M17.8 21.6C22.6 20.6 25.6 17.2 25.8 12.2C20.8 12.4 17.6 15.6 17.8 21.6Z"/><path d="M13 22.4C8.6 23.2 4.6 21.4 2.8 17.6C7.6 16.4 11.6 18 13 22.4Z"/><path d="M19 22.4C23.4 23.2 27.4 21.4 29.2 17.6C24.4 16.4 20.4 18 19 22.4Z"/><path d="M9 27C12.8 25.6 19.2 25.6 23 27"/></g>
-        </svg>
-      </div>
-    </div>
+    <article class="project p-alma tone-a" id="alma" data-bg="8 21 21" data-fg="226 247 239" data-body="178 208 200" data-muted="140 176 168" data-at=".55" data-span=".6" aria-labelledby="alma-title">
       <div class="wrap wide">
         <p class="idx rv">03<i>/</i>03</p>
+        <figure class="plate"><div class="art" aria-hidden="true">
+        <div class="art-par">
+          <svg viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice" fill="none" stroke="url(#gA)" stroke-width="1.2">
+            <defs><linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B8F0E0"/><stop offset="1" stop-color="#4FA898"/></linearGradient>
+            <radialGradient id="sA" cx="50%" cy="46%" r="58%"><stop offset="0" stop-color="#3F9C8B" stop-opacity=".62"/><stop offset="1" stop-color="#10090D" stop-opacity="0"/></radialGradient></defs>
+            <rect width="600" height="600" fill="#081412" stroke="none"/>
+            <rect width="600" height="600" fill="url(#sA)" stroke="none"/>
+            <circle cx="300" cy="270" r="214" stroke-opacity=".42"/>
+            <circle cx="300" cy="270" r="158" stroke-opacity=".7"/>
+            <g transform="translate(300 262) scale(7.6) translate(-16 -16)" stroke-width=".2" stroke-linejoin="round" stroke-linecap="round"><path d="M16 5C22.4 9.4 22.4 17 16 22.4C9.6 17 9.6 9.4 16 5Z"/><path d="M14.2 21.6C9.4 20.6 6.4 17.2 6.2 12.2C11.2 12.4 14.4 15.6 14.2 21.6Z"/><path d="M17.8 21.6C22.6 20.6 25.6 17.2 25.8 12.2C20.8 12.4 17.6 15.6 17.8 21.6Z"/><path d="M13 22.4C8.6 23.2 4.6 21.4 2.8 17.6C7.6 16.4 11.6 18 13 22.4Z"/><path d="M19 22.4C23.4 23.2 27.4 21.4 29.2 17.6C24.4 16.4 20.4 18 19 22.4Z"/><path d="M9 27C12.8 25.6 19.2 25.6 23 27"/></g>
+            <ellipse cx="300" cy="452" rx="96" ry="9" stroke-opacity=".6"/>
+            <ellipse cx="300" cy="452" rx="168" ry="16" stroke-opacity=".35"/>
+            <ellipse cx="300" cy="452" rx="250" ry="24" stroke-opacity=".18"/>
+          </svg>
+        </div>
+      <span class="seal" aria-hidden="true">魂</span></div><a class="plate-link" data-cursor="Entrar" href="https://renzo34990.github.io/alma-asia/" aria-label="Ver el prototipo de Alma" tabindex="-1"></a></figure>
         <div class="p-copy">
           <p class="tag rv">Volumen III / Pensamiento</p>
           <h2 id="alma-title" class="rise" style="--d:.06s"><span class="ri">Alma</span></h2>
-          <div class="p-info">
-            <p class="body rv" style="--d:.12s">El alma de Asia: la filosofía, la religión y la tradición cultural detrás de China, Japón y Corea. Quince cuadernos en cinco actos, ordenados por idea y no por país, para entender por qué estas sociedades deciden como deciden.</p>
-            <p class="status rv" style="--d:.16s">En desarrollo</p>
-            <p class="meta rv" style="--d:.18s"><span><b>15</b> cuadernos</span><span><b>5</b> actos</span><span><b>4</b> corrientes</span></p>
-            <a class="cta rv" style="--d:.2s" href="https://renzo34990.github.io/alma-asia/">Ver el prototipo <span class="arr" aria-hidden="true">→</span></a>
-          </div>
+          <p class="body rv" style="--d:.12s">El alma de Asia: la filosofía, la religión y la tradición cultural detrás de China, Japón y Corea. Quince cuadernos en cinco actos, ordenados por idea y no por país, para entender por qué estas sociedades deciden como deciden.</p>
+          <p class="status rv" style="--d:.16s">En desarrollo</p>
+          <p class="meta rv" style="--d:.18s"><span><b>15</b> cuadernos</span><span><b>5</b> actos</span><span><b>4</b> corrientes</span></p>
+          <a class="cta rv" style="--d:.2s" href="https://renzo34990.github.io/alma-asia/">Ver el prototipo <span class="arr" aria-hidden="true">→</span></a>
         </div>
       </div>
     </article>
@@ -506,18 +525,18 @@
   <section class="sec s3" id="club" data-bg="22 11 24" data-fg="246 222 226" data-body="210 188 198" data-muted="182 158 172" data-at="1.05" data-span=".3" aria-labelledby="club-title">
     <div class="dept">
       <div class="wrap wide">
-        <div class="chap-head rv"><span class="roman foil" aria-hidden="true">III</span><span class="rule" aria-hidden="true"></span><span class="name">El departamento</span></div>
+        <div class="chap-head rv"><span class="roman foil" aria-hidden="true">III</span><span class="rule" aria-hidden="true"></span><span class="name">El departamento</span><span class="kj" aria-hidden="true">三</span></div>
 
         <div class="caps-intro">
           <h2 class="display rise" id="caps-title"><span class="ri">Cómo <em>trabajamos</em></span></h2>
           <p class="eyebrow rv">Capacidades</p>
         </div>
         <ol class="caps-list" aria-labelledby="caps-title">
-          <li class="cap rv"><span class="cap-n">01</span><h3 class="cap-t">Investigación con <em>fuentes</em></h3><p class="cap-d">Cada guerra, cada idea y cada cifra se investiga primero en sus fuentes. Toda afirmación remite a una.</p></li>
-          <li class="cap rv"><span class="cap-n">02</span><h3 class="cap-t">Narrativa en cinco <em>actos</em></h3><p class="cap-d">Cuadernos que avanzan en cinco actos, con glosario y las cifras que explican cada pasaje.</p></li>
-          <li class="cap rv"><span class="cap-n">03</span><h3 class="cap-t">Mirada desde el <em>Perú</em></h3><p class="cap-d">Cada tema vuelve a su eco en el Perú: de Lima a Pekín, de Tokio a Seúl.</p></li>
-          <li class="cap rv"><span class="cap-n">04</span><h3 class="cap-t">Una voz por <em>volumen</em></h3><p class="cap-d">Nalanda, Forja y Alma tienen cada uno su propio diseño, bajo una misma familia gráfica.</p></li>
-          <li class="cap rv"><span class="cap-n">05</span><h3 class="cap-t">Procesos <em>automatizados</em></h3><p class="cap-d">El trabajo del departamento se automatiza, del cuaderno de investigación a la página publicada.</p></li>
+          <li class="cap rv"><span class="cap-n" aria-hidden="true">一</span><h3 class="cap-t">Investigación con <em>fuentes</em></h3><p class="cap-d">Cada guerra, cada idea y cada cifra se investiga primero en sus fuentes. Toda afirmación remite a una.</p></li>
+          <li class="cap rv"><span class="cap-n" aria-hidden="true">二</span><h3 class="cap-t">Narrativa en cinco <em>actos</em></h3><p class="cap-d">Cuadernos que avanzan en cinco actos, con glosario y las cifras que explican cada pasaje.</p></li>
+          <li class="cap rv"><span class="cap-n" aria-hidden="true">三</span><h3 class="cap-t">Mirada desde el <em>Perú</em></h3><p class="cap-d">Cada tema vuelve a su eco en el Perú: de Lima a Pekín, de Tokio a Seúl.</p></li>
+          <li class="cap rv"><span class="cap-n" aria-hidden="true">四</span><h3 class="cap-t">Una voz por <em>volumen</em></h3><p class="cap-d">Nalanda, Forja y Alma tienen cada uno su propio diseño, bajo una misma familia gráfica.</p></li>
+          <li class="cap rv"><span class="cap-n" aria-hidden="true">五</span><h3 class="cap-t">Procesos <em>automatizados</em></h3><p class="cap-d">El trabajo del departamento se automatiza, del cuaderno de investigación a la página publicada.</p></li>
         </ol>
 
         <div class="manifest" data-draw>
@@ -526,7 +545,7 @@
             <path class="rv-f" pathLength="1" d="M900 20V880"/>
             <path class="rv-a" pathLength="1" d="M1480 40C1360 360 1160 700 900 880"/>
           </svg>
-          <p class="eyebrow rv">Club Kongzhi UNMSM</p>
+          <p class="eyebrow rv" style="display:flex;align-items:center;gap:16px"><span class="seal sm" style="--tone:var(--rose)" aria-hidden="true">三</span>Club Kongzhi UNMSM</p>
           <h2 class="statement scrub" id="club-title">Somos el puente entre Asia y el mundo universitario <em>peruano.</em></h2>
           <div class="m-cols">
             <p class="body rv">Donde otros ven un continente lejano, Club Kongzhi ve el siguiente capítulo de nuestra región. Lo estudia con rigor, lo cuenta con claridad y lo trae de vuelta a las aulas de San Marcos: de Lima a Pekín, de Tokio a Seúl, de la historia que pasó a las decisiones que vienen.</p>
@@ -571,7 +590,7 @@
       <div class="foot-col"><h4>Lima</h4><span style="color:var(--text)" data-lima>--:--</span><span style="color:var(--muted)">UNMSM</span></div>
     </div>
     <p class="foot-mark" aria-hidden="true">Triveni</p>
-    <div class="foot-bot"><span>Un proyecto del Club Kongzhi UNMSM</span><span>&copy; <span data-year>2026</span> Club Kongzhi UNMSM</span></div>
+    <div class="foot-bot"><span>Un proyecto del Club Kongzhi UNMSM</span><span class="kj" aria-hidden="true">中 · 日 · 韓</span><span>&copy; <span data-year>2026</span> Club Kongzhi UNMSM</span></div>
   </div>
 </footer>
 

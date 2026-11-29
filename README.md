@@ -5,6 +5,8 @@ Landing de Triveni (Club Kongzhi UNMSM). Sitio estático, sin build.
 - Tres capítulos: I Presentación, II Los volúmenes, III El departamento.
 - Dirección visual "Digital Luxury": hero a pantalla completa con un shader WebGL (`assets/hero.js`) donde tres ríos de luz confluyen; los colores salen de `palette.js`, así que cambian en cada carga. El puntero empuja el flujo. Sin WebGL queda el degradado CSS; con movimiento reducido queda un cuadro fijo.
 - `assets/fx.js`: cursor propio (solo puntero fino, con etiquetas `data-cursor`), barra de progreso, textos `.scrub` cuyas palabras se encienden con el scroll, `[data-draw]` que traza líneas según el avance, y el reloj de Lima del pie.
+- Idea central: experiencia de lujo asiática. Caracteres en serif japonesa autoalojada y recortada a 13 glifos (`assets/fonts/noto-serif-jp-sub.css`, licencia OFL): 亜細亜 y 中日韓 en el hero y el pie, numerales 一二三 en los capítulos y 一〜五 en las capacidades, y un sello tipo hanko por volumen (典 Nalanda, 鍛 Forja, 魂 Alma). Líneas verticales tipo shoji detrás de cada sección, ondas donde confluyen los tres ríos y revelados más lentos. Si añades otro carácter, hay que volver a generar el subconjunto de la fuente.
+- Alma tiene lámina propia (loto y círculos sobre jade, formato cuadrado), igual que Nalanda y Forja.
 - Estructura: I Presentación (hero, enunciado, pila líquida), II Los volúmenes (tres escenas asimétricas con hover), III El departamento (capacidades, manifiesto, equipo y datos).
 - Los capítulos se separan sin efecto de transición; el cambio de color entre ellos lo hace la mezcla de paletas.
 - Los colores de acento (`--sun0..2`) y el vino cambian en cada carga, dentro de las familias definidas en `assets/palette.js`.
