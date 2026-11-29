@@ -3,6 +3,9 @@
 Landing de Triveni (Club Kongzhi UNMSM). Sitio estático, sin build.
 
 - Tres capítulos: I Presentación, II Los volúmenes, III El departamento.
+- Dirección visual "Digital Luxury": hero a pantalla completa con un shader WebGL (`assets/hero.js`) donde tres ríos de luz confluyen; los colores salen de `palette.js`, así que cambian en cada carga. El puntero empuja el flujo. Sin WebGL queda el degradado CSS; con movimiento reducido queda un cuadro fijo.
+- `assets/fx.js`: cursor propio (solo puntero fino, con etiquetas `data-cursor`), barra de progreso, textos `.scrub` cuyas palabras se encienden con el scroll, `[data-draw]` que traza líneas según el avance, y el reloj de Lima del pie.
+- Estructura: I Presentación (hero, enunciado, pila líquida), II Los volúmenes (tres escenas asimétricas con hover), III El departamento (capacidades, manifiesto, equipo y datos).
 - Los capítulos se separan sin efecto de transición; el cambio de color entre ellos lo hace la mezcla de paletas.
 - Los colores de acento (`--sun0..2`) y el vino cambian en cada carga, dentro de las familias definidas en `assets/palette.js`.
 - Mezcla de paletas (`assets/blend.js`): cada sección declara `data-bg`, `data-fg`, `data-body`, `data-muted` (y opcional `data-at`, `data-span`). Cada frontera tiene su propio valor 0-1, nunca mayor que el de la anterior, y el color de la página es la suma: fondo, titulares y texto cambian juntos.
