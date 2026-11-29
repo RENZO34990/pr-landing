@@ -24,11 +24,11 @@
 <link rel="stylesheet" href="assets/fonts/noto-serif-jp-sub.css">
 <script src="assets/palette.js"></script>
 <script src="assets/transiciones.js" data-ink="#10090D"></script>
-<script>document.documentElement.classList.add('js');</script>
+<script>document.documentElement.classList.add('js','hero-on');</script>
 <style>
   :root{
     --bg:16,9,13; --fg:244,217,212; --bd:205,183,186; --mu:185,157,162; --ink:rgb(var(--bg)); --ink-2:#180D13; --wine:#401522; --wine-2:#642638;
-    --rose:#B95F76; --rose-light:#E7B6B0; --paper:#FBE3DF; --paper-2:#F3CFC9; --eyebrow:#F0A3AE; --bg0:16,9,13; --text:rgb(var(--fg)); --title:rgb(var(--fg)); --copy:rgb(var(--bd)); --muted:rgb(var(--mu));
+    --rose:#B95F76; --rose-light:#E7B6B0; --paper:#FBE3DF; --paper-2:#F3CFC9; --eyebrow:#F0A3AE; --bg0:16,9,13; --hp:200,197,196; --hk:20,12,16; --hg:120,40,70; --text:rgb(var(--fg)); --title:rgb(var(--fg)); --copy:rgb(var(--bd)); --muted:rgb(var(--mu));
     --line:color-mix(in srgb,var(--rose-light) 20%,transparent); --line-strong:color-mix(in srgb,var(--rose-light) 50%,transparent);
     --serif:'Cormorant Garamond',Georgia,serif; --sans:'DM Sans',Arial,sans-serif; --mono:'IBM Plex Mono',monospace; --kj:'Noto Serif JP Sub','Noto Serif CJK JP','Hiragino Mincho ProN','Yu Mincho',serif;
     --ease-ui:cubic-bezier(0.16,1,0.3,1); --ease-ed:cubic-bezier(0.22,1,0.36,1);
@@ -67,6 +67,11 @@
   .cur-ring.label span{opacity:1}
   .cur-ring.down{width:30px;height:30px;margin:-15px 0 0 -15px}
   html.has-cursor,html.has-cursor *{cursor:none!important}
+  .cur,.cur-ring{mix-blend-mode:difference}
+  .cur{background:#fff}
+  .cur-ring{border-color:rgba(255,255,255,.75)}
+  .cur-ring.link{border-color:#fff}
+  .cur-ring.label{mix-blend-mode:normal;border-color:transparent}
 
   /* ---------- Cabecera ---------- */
   .topbar{position:fixed;inset:0 0 auto 0;height:68px;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 var(--gutter);background:rgba(var(--bg),0);border-bottom:1px solid transparent;transition:background-color .45s var(--ease-ed),border-color .45s var(--ease-ed)}
@@ -135,32 +140,28 @@
   .art > .seal{position:absolute;right:clamp(14px,2vw,28px);bottom:clamp(14px,2vw,28px);width:clamp(42px,4.4vw,60px);font-size:clamp(23px,2.5vw,34px);z-index:2;opacity:.95}
   .seal.sm{width:36px;font-size:20px}
   .chap-head .kj{font-size:clamp(22px,2vw,30px);line-height:1;color:rgb(var(--acc))}
-  .hero-kj{position:absolute;right:var(--gutter);top:clamp(128px,17vh,190px);z-index:1;display:flex;flex-direction:column;align-items:center;gap:18px;pointer-events:none}
-  .hero-kj span{writing-mode:vertical-rl;font:300 clamp(20px,1.9vw,30px)/1 var(--kj);letter-spacing:.7em;color:color-mix(in srgb,var(--paper) 88%,transparent);padding-top:.7em}
-  .hero-kj::after{content:"";width:1px;height:clamp(36px,6vh,64px);background:linear-gradient(color-mix(in srgb,var(--paper) 70%,transparent),transparent)}
-  .hero-top .kjs{font-family:var(--kj);font-weight:300;letter-spacing:.5em;font-size:14px;margin-right:-.5em}
 
-  /* ---------- I · Hero ---------- */
-  .hero{min-height:100dvh;display:flex;flex-direction:column;justify-content:space-between;padding:92px var(--gutter) clamp(18px,3.4vh,40px);isolation:isolate;position:relative;overflow:hidden;
-    background:radial-gradient(34vw 26vw at var(--gx1) var(--gy1),rgba(var(--rl),.14),transparent 70%),radial-gradient(60vw 40vw at 84% 0%,rgba(var(--w1),.6),transparent 70%)}
-  .hero-gl{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:-1;opacity:0;transition:opacity 2s var(--ease-ed)}
+  /* ---------- I · Hero: piedra clara con grabados ocultos ---------- */
+  .hero{min-height:100dvh;display:grid;grid-template-rows:1fr auto;padding:0 var(--gutter);position:relative;overflow:hidden;isolation:isolate;background:rgb(var(--hp));color:rgb(var(--hk))}
+  .hero-gl{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:-1;opacity:0;transition:opacity 2.2s var(--ease-ed)}
   .hero-gl.on{opacity:1}
-  .hero-top{display:flex;justify-content:space-between;gap:20px;font:500 11px/1.7 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:rgba(var(--fg),.62)}
-  .hero-top i{display:inline-block;width:34px;height:1px;background:currentColor;vertical-align:middle;margin:0 14px;opacity:.6}
-  .hero-line{align-self:flex-end;font:italic 400 clamp(22px,2.7vw,40px)/1.25 var(--serif);color:var(--paper-2);max-width:19ch;text-align:left;margin:0 clamp(0px,6vw,110px) clamp(24px,5vh,64px) 0;text-wrap:balance}
-  h1.brand{font:300 clamp(64px,min(28.2vw,54vh),520px)/.84 var(--sans);letter-spacing:-.055em;color:var(--paper);margin:0 0 0 -.05em;text-transform:uppercase;white-space:nowrap}
-  h1.brand .mask:nth-child(1) > span{--d:.1s}
-  h1.brand .mask:nth-child(2) > span{--d:.18s}
-  h1.brand .mask:nth-child(3) > span{--d:.26s}
-  h1.brand .mask:nth-child(4) > span{--d:.34s}
-  h1.brand .mask:nth-child(5) > span{--d:.42s}
-  h1.brand .mask:nth-child(6) > span{--d:.5s}
-  h1.brand .mask:nth-child(7) > span{--d:.58s}
-  .hero-base{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-top:clamp(14px,2.4vh,28px);font:500 11px/1.7 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:rgba(var(--fg),.6)}
-  .cue{display:inline-flex;align-items:center;gap:14px;color:rgba(255,236,220,.85)}
-  .cue i{display:block;width:54px;height:1px;background:currentColor;transform-origin:left;animation:cue 2.8s var(--ease-ed) infinite}
-  @keyframes cue{0%{transform:scaleX(0)}55%{transform:scaleX(1)}100%{transform:scaleX(1);opacity:0}}
-  @media (max-height:520px){.hero-line{display:none}}
+  .hero-row{align-self:center;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:clamp(16px,3vw,48px);padding-top:4vh}
+  .hero-logo{display:flex;align-items:center;gap:14px;font:500 13px/1 var(--serif);letter-spacing:.36em;text-transform:uppercase;color:rgb(var(--hk))}
+  .hero-logo svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;flex:none}
+  .hero-line{font:400 clamp(26px,2.9vw,46px)/1.12 var(--serif);letter-spacing:-.015em;text-align:center;color:rgb(var(--hk));text-wrap:balance}
+  .hero-cue{justify-self:end;font:400 15px/1 var(--sans);color:rgba(var(--hk),.55);padding:12px 0;transition:color .3s var(--ease-ui)}
+  .hero-base{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:0 0 clamp(20px,4.5vh,48px);font:400 16px/1 var(--sans);color:rgb(var(--hk))}
+  .hero-more{display:inline-flex;align-items:center;padding:12px 0}
+  .hero-more i{font-style:normal;margin-left:14px;opacity:.65;transition:transform .35s var(--ease-ui)}
+  .hero-base .kj{font-size:14px;letter-spacing:.5em;margin-right:-.5em;color:rgba(var(--hk),.6)}
+  @media (hover:hover){.hero-cue:hover{color:rgb(var(--hk))}.hero-more:hover i{transform:translateY(-3px)}}
+  .topbar.on-light .wordmark{opacity:0;pointer-events:none}
+  .topbar.on-light .nav a{color:rgba(var(--hk),.62)}
+  .topbar.on-light .nav a[aria-current="true"]{color:rgb(var(--hk))}
+  @media (hover:hover){.topbar.on-light .nav a:hover{color:rgb(var(--hk))}}
+  .wordmark{transition:opacity .4s var(--ease-ed)}
+  .chap{transition:opacity .5s var(--ease-ed)}
+  html.hero-on .chap{opacity:0;pointer-events:none}
 
   /* ---------- I · Presentación ---------- */
   .what{padding:clamp(88px,12vw,200px) 0 clamp(72px,10vw,150px)}
@@ -340,16 +341,15 @@
     .ledger{grid-template-columns:repeat(2,minmax(0,1fr))}
     .ledger li:not(:nth-child(3n+1)){padding-left:0;border-left:0}
     .ledger li:nth-child(even){padding-left:clamp(14px,4vw,28px);border-left:1px solid var(--line)}
-    .hero-line{margin-right:0;align-self:flex-start}
+    .hero-row{grid-template-columns:1fr;justify-items:center;gap:30px;text-align:center}
+    .hero-cue{justify-self:center}
     .foot-col{grid-column:span 6}
   }
   @media (max-width:520px){
     .nav{gap:14px}
     .nav a{font-size:11px;letter-spacing:.1em}
     .chap-head .name{letter-spacing:.16em}
-    .hero-top span:last-child{display:none}
-    .hero-base span:first-child{display:none}
-    .hero-base{justify-content:flex-end}
+    .hero-base .kj{display:none}
   }
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
@@ -361,7 +361,7 @@
 <a class="skip-link" href="#contenido">Saltar al contenido</a>
 <div class="prog" id="prog" aria-hidden="true"></div>
 
-<header class="topbar" id="topbar">
+<header class="topbar on-light" id="topbar">
   <a class="wordmark" href="#inicio" aria-label="Triveni, ir al inicio">T<span>.</span></a>
   <nav class="nav" aria-label="Principal">
     <a href="#nalanda">Nalanda</a>
@@ -385,17 +385,14 @@
   <section class="sec s1" id="presentacion" data-bg="16 9 13" data-fg="244 217 212" data-body="205 183 186" data-muted="185 157 162" aria-label="Presentación de Triveni">
     <div class="hero" id="inicio">
       <canvas class="hero-gl" id="heroGl" aria-hidden="true"></canvas>
-      <p class="hero-top rv"><span>Club Kongzhi UNMSM</span><span><b class="kjs" aria-hidden="true">中日韓</b><i></i>Asia-Pacífico</span></p>
-      <p class="hero-kj rv" style="--d:.9s" aria-hidden="true"><span>亜細亜</span></p>
-      <p class="hero-line rv" style="--d:.5s">El pasado que inspira.<br>El conocimiento que trasciende.</p>
-      <div>
-        <h1 class="brand" id="brand-title" aria-label="Triveni">
-          <span class="mask" aria-hidden="true"><span>T</span></span><span class="mask" aria-hidden="true"><span>R</span></span><span class="mask" aria-hidden="true"><span>I</span></span><span class="mask" aria-hidden="true"><span>V</span></span><span class="mask" aria-hidden="true"><span>E</span></span><span class="mask" aria-hidden="true"><span>N</span></span><span class="mask" aria-hidden="true"><span>I</span></span>
-        </h1>
-        <div class="hero-base rv" style="--d:.8s">
-          <span>Lima, Perú · 12°03′S 77°03′W</span>
-          <a class="cue" href="#triveni" aria-label="Descender"><span>Descender</span><i aria-hidden="true"></i></a>
-        </div>
+      <div class="hero-row">
+        <h1 class="hero-logo rv" id="brand-title"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 3C8 12 12 17 14 25"/><path d="M14 3V25"/><path d="M23 3C20 12 16 17 14 25"/></svg><span>Triveni</span></h1>
+        <p class="hero-line rv" style="--d:.2s">El pasado que inspira.<br>El conocimiento que trasciende.</p>
+        <a class="hero-cue rv" style="--d:.45s" href="#triveni">Descender</a>
+      </div>
+      <div class="hero-base rv" style="--d:.7s">
+        <a class="hero-more" href="#volumenes">Ver los volúmenes <i aria-hidden="true">⁝</i></a>
+        <span class="kj" aria-hidden="true">中 · 日 · 韓</span>
       </div>
     </div>
 
@@ -606,11 +603,14 @@
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var y = document.querySelector('[data-year]'); if(y) y.textContent = new Date().getFullYear();
 
-  // Cabecera: se materializa al salir del hero (sin listeners de scroll)
-  var bar = document.getElementById('topbar'), sentinel = document.getElementById('sentinel');
-  if('IntersectionObserver' in window){
-    new IntersectionObserver(function(e){ bar.classList.toggle('solid', !e[0].isIntersecting); }).observe(sentinel);
-  } else { bar.classList.add('solid'); }
+  // Cabecera: clara sobre el hero (tinta oscura) y sólida al salir de él
+  var bar = document.getElementById('topbar'), heroEl = document.getElementById('inicio');
+  if('IntersectionObserver' in window && heroEl){
+    new IntersectionObserver(function(e){
+      var on = e[0].isIntersecting;
+      bar.classList.toggle('on-light', on); bar.classList.toggle('solid', !on); document.documentElement.classList.toggle('hero-on', on);
+    }, { rootMargin: '-68px 0px 0px 0px' }).observe(heroEl);
+  } else { bar.classList.remove('on-light'); bar.classList.add('solid'); document.documentElement.classList.remove('hero-on'); }
 
   // Titulares: se envuelven para subir desde una mascara
   document.querySelectorAll('.rise').forEach(function(h){ if(!h.querySelector('.ri')) h.innerHTML = '<span class="ri">' + h.innerHTML + '</span>'; });
@@ -626,7 +626,7 @@
   }
 
   // Revelados al entrar en pantalla (y en espera mientras llega una transicion de pagina)
-  var targets = document.querySelectorAll('.rv, .rise, .art, h1.brand');
+  var targets = document.querySelectorAll('.rv, .rise, .art');
   var held = [];
   function show(t){ if(window.TvT && TvT.holding){ held.push(t); return; } (t._rv || t).classList.add('in'); var c = t.querySelector && t.querySelector('[data-count]'); if(c) count(c); else if(t.hasAttribute && t.hasAttribute('data-count')) count(t); }
   if(reduceMotion || !('IntersectionObserver' in window)){
@@ -641,7 +641,8 @@
     }, { threshold: .15, rootMargin: '0px 0px -6% 0px' });
     targets.forEach(function(t){
       // el clip-path del propio elemento anula la interseccion: se observa su contenedor
-      if(t.classList.contains('art')){ var host = t.parentNode; host._rv = t; io.observe(host); } else io.observe(t);
+      if(t.closest('.hero')){ setTimeout(function(){ show(t); }, 120); }
+      else if(t.classList.contains('art')){ var host = t.parentNode; host._rv = t; io.observe(host); } else io.observe(t);
     });
   }
 
