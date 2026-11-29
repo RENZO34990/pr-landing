@@ -75,7 +75,7 @@
     var mx = .62, my = .5, tx = .62, ty = .5, t0 = performance.now(), run = false, raf = 0, visible = true, still = false;
 
     function colors(){
-      gl.uniform3fv(U.uBg, [16/255, 9/255, 13/255]);
+      gl.uniform3fv(U.uBg, rgb('--bg0'));
       gl.uniform3fv(U.uW1, rgb('--w1')); gl.uniform3fv(U.uW2, rgb('--w2'));
       gl.uniform3fv(U.uA, rgb('--rl')); gl.uniform3fv(U.uB, rgb('--rc')); gl.uniform3fv(U.uC, rgb('--rr'));
       gl.uniform1f(U.uQ, small ? 3 : 5);

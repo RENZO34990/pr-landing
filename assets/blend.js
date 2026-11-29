@@ -22,6 +22,7 @@
     for(var i=0;i<KEYS.length;i++){
       var v = (el.getAttribute('data-' + KEYS[i][0]) || '').trim().split(/[\s,]+/).map(Number);
       if(v.length !== 3 || v.some(isNaN)) return null;
+      if(window.TriveniShift){ var k = parseFloat(el.getAttribute('data-shift')); if(isNaN(k)) k = 1; v = window.TriveniShift(v, k); }
       p[KEYS[i][0]] = v;
     }
     return p;
