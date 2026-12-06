@@ -74,10 +74,8 @@
   .cur-ring.label{mix-blend-mode:normal;border-color:transparent}
 
   /* ---------- Cabecera ---------- */
-  .topbar{position:fixed;inset:0 0 auto 0;height:68px;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 var(--gutter);background:rgba(var(--bg),0);border-bottom:1px solid transparent;transition:background-color .45s var(--ease-ed),border-color .45s var(--ease-ed)}
-  .topbar.solid{background:rgba(var(--bg),.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom-color:var(--line)}
-  .wordmark{font:500 24px/1 var(--serif);letter-spacing:.14em}
-  .wordmark span{color:var(--rose)}
+  .topbar{position:fixed;top:0;right:0;height:68px;z-index:100;display:flex;align-items:center;justify-content:flex-end;padding:0 var(--gutter);color:#fff;mix-blend-mode:difference;pointer-events:none}
+  .topbar > *{pointer-events:auto}
 
   .chap{position:fixed;right:clamp(14px,2vw,30px);top:50%;transform:translateY(-50%);z-index:60;display:flex;flex-direction:column;gap:6px;align-items:center}
   .chap a{font:500 italic 17px/1 var(--serif);color:color-mix(in srgb,var(--rose-light) 38%,transparent);padding:7px 6px;position:relative;transition:color .4s var(--ease-ui)}
@@ -133,8 +131,10 @@
   .chap-head .kj{font-size:clamp(22px,2vw,30px);line-height:1;color:rgb(var(--acc))}
 
   /* ---------- Escena 1 · Hero: piedra clara con grabados ocultos ---------- */
-  .hero{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:clamp(18px,3.6vh,44px);padding:68px var(--gutter) 6vh;position:relative;overflow:hidden;isolation:isolate;background:rgb(var(--hp));color:rgb(var(--hk))}
-  .hero-gl{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:-1;opacity:0;transition:opacity 2.4s var(--ease-ed)}
+  .hero{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:clamp(18px,3.6vh,44px);padding:68px var(--gutter) 6vh;position:relative;z-index:1;color:rgb(var(--hk))}
+  .paper{position:relative;isolation:isolate;background:rgb(var(--hp));color:rgb(var(--hk))}
+  .paper::after{content:"";position:absolute;left:0;right:0;bottom:0;height:26vh;z-index:3;pointer-events:none;background:linear-gradient(to bottom,transparent,rgb(var(--bg0)))}
+  .hero-gl{position:sticky;top:0;width:100%;height:100dvh;margin:0 0 -100dvh;display:block;z-index:0;opacity:0;transition:opacity 2.4s var(--ease-ed)}
   .hero-gl.on{opacity:1}
   .hero-title{font:300 clamp(46px,10.4vw,176px)/.9 var(--serif);text-transform:uppercase;color:rgb(var(--hk));margin-right:-.22em}
   .hero-title .lt{display:inline-block;overflow:hidden;vertical-align:top;padding:.04em 0 .1em;margin-right:.22em}
@@ -152,13 +152,11 @@
   .js .hero-kj .c{opacity:0;transform:translateY(-.55em);filter:blur(9px);transition:opacity 1.5s var(--ease-ed),transform 1.7s var(--ease-ed),filter 1.5s var(--ease-ed);transition-delay:calc(3s + var(--i) * .3s)}
   .js .hero.in .lt i,.js .hero.in .ln i{transform:none;opacity:1}
   .js .hero.in .hero-kj .c{opacity:1;transform:none;filter:none}
-  .topbar.on-light .wordmark{opacity:0;pointer-events:none}
-  .wordmark{transition:opacity .4s var(--ease-ed)}
   .chap{transition:opacity .5s var(--ease-ed)}
   html.hero-on .chap{opacity:0;pointer-events:none}
 
   /* ---------- Menú: sakura + panel que cae de arriba ---------- */
-  .menu-btn{display:inline-flex;align-items:center;gap:12px;background:none;border:0;color:rgb(var(--fg));font:400 12px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;padding:14px 0;cursor:pointer;position:relative;z-index:2;transition:color .4s var(--ease-ed)}
+  .menu-btn{display:inline-flex;align-items:center;gap:12px;background:none;border:0;color:inherit;font:400 12px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;padding:14px 0;cursor:pointer;position:relative;z-index:2;transition:color .4s var(--ease-ed)}
   .menu-btn .lab{position:relative;display:block;height:1em;overflow:hidden;min-width:5.4em;text-align:right}
   .menu-btn .lab span{display:block;height:1em;line-height:1;transition:transform .6s var(--ease-ed)}
   .menu-btn[aria-expanded="true"] .lab span{transform:translateY(-100%)}
@@ -166,10 +164,6 @@
   .sakura .cen{fill:currentColor;stroke:none}
   .menu-btn[aria-expanded="true"] .sakura{transform:rotate(144deg)}
   @media (hover:hover){.menu-btn:hover .sakura{transform:rotate(36deg)}.menu-btn[aria-expanded="true"]:hover .sakura{transform:rotate(180deg)}}
-  .topbar.on-light .menu-btn{color:rgb(var(--hk))}
-  html.menu-open .topbar,html.menu-open .topbar.solid{background:transparent;border-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
-  html.menu-open .topbar .menu-btn{color:rgb(var(--fg))}
-  html.menu-open .topbar .wordmark{opacity:1;pointer-events:auto;color:rgb(var(--fg))}
   .menu{position:fixed;inset:0;z-index:90;display:flex;align-items:center;background:radial-gradient(70% 60% at 82% 100%,rgba(var(--w1),.55),transparent 70%),radial-gradient(50% 50% at 8% 0%,rgba(var(--w2),.18),transparent 70%),rgb(var(--bg0));color:rgb(var(--fg));clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path 1.05s var(--ease-ed),visibility 0s linear 1.05s;overflow:hidden}
   .menu.open{clip-path:inset(0 0 0 0);visibility:visible;transition:clip-path 1.05s var(--ease-ed),visibility 0s}
   .menu-list{list-style:none;width:100%;max-width:1320px;margin:0 auto;padding:96px var(--gutter) 64px;position:relative;z-index:1}
@@ -188,27 +182,27 @@
   @keyframes petal{0%{opacity:0;transform:translate3d(0,-6vh,0) rotate(0)}10%{opacity:.8}90%{opacity:.5}100%{opacity:0;transform:translate3d(var(--dx,6vw),112vh,0) rotate(var(--rot,540deg))}}
 
   /* ---------- Escena 2 · Tres ríos / En la India / Tres maneras de leer Asia ---------- */
-  .scene{position:relative}
-  .stage{position:relative;min-height:100dvh;padding:clamp(88px,12vh,140px) var(--gutter);display:flex;flex-direction:column;justify-content:center;gap:clamp(36px,7vh,88px);max-width:1680px;margin:0 auto;overflow:hidden}
-  .scene .st-a{font:300 clamp(34px,6vw,108px)/1.02 var(--sans);letter-spacing:-.04em;color:var(--title);text-wrap:balance;max-width:16ch}
+  .scene{position:relative;z-index:1;color:rgb(var(--hk))}
+  .stage{position:relative;min-height:100dvh;padding:clamp(88px,12vh,140px) var(--gutter);display:flex;flex-direction:column;justify-content:center;gap:clamp(48px,9vh,110px);max-width:1680px;margin:0 auto;overflow:hidden}
+  .scene .st{position:relative;z-index:1}
+  .scene .st-a{font:300 clamp(36px,6.6vw,118px)/1.02 var(--sans);letter-spacing:-.04em;color:rgb(var(--hk));text-wrap:balance;max-width:15ch}
   .scene .st-a .line{display:block}
-  .scene .st-a em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--rose-light)}
-  .scene .st-b{align-self:flex-end;width:min(560px,calc(100% - clamp(0px,6vw,110px)));margin-right:clamp(0px,6vw,110px)}
-  .scene .st-b p + p{margin-top:1.1em}
-  .scene .st-b p:first-child{font-size:clamp(17px,1.5vw,21px);line-height:1.6;color:var(--text)}
-  .scene .st-b p + p{color:var(--copy)}
+  .scene .st-a em,.scene .st-c h2 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em;color:rgb(var(--hg))}
+  .scene .st-b{max-width:34em;margin:0 auto;text-align:center}
+  .scene .st-b p:first-child{font:400 clamp(21px,2.5vw,38px)/1.32 var(--serif);letter-spacing:-.01em;color:rgb(var(--hk));text-wrap:balance}
+  .scene .st-b p + p{margin-top:1.3em;font-size:clamp(15px,1.25vw,18px);line-height:1.7;color:rgba(var(--hk),.72);text-wrap:pretty}
   .scene .st-c{text-align:center;display:flex;flex-direction:column;align-items:center;gap:clamp(18px,3vh,34px)}
-  .scene .st-c h2{font:300 clamp(44px,9.4vw,172px)/.94 var(--sans);letter-spacing:-.045em;color:var(--title);text-wrap:balance;text-shadow:0 0 .5em rgba(255,168,200,.38),0 0 1.6em rgba(255,140,184,.22)}
-  .scene .st-c h2 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em;color:#FFC3D6}
-  .scene .st-c p{max-width:46ch;color:var(--copy);text-wrap:pretty}
-  .scene .glow{position:absolute;left:50%;top:50%;width:min(96vw,1180px);height:min(70vh,640px);transform:translate(-50%,-50%);pointer-events:none;z-index:0;background:radial-gradient(closest-side,rgba(255,150,188,.30),rgba(240,120,170,.12) 52%,transparent 78%);filter:blur(26px);opacity:0}
-  .scene .stage > *{position:relative;z-index:1}
-  .scene .stage > .glow{position:absolute;z-index:0}
-  /* con scroll fijo: las tres piezas comparten el escenario; sin él quedan una tras otra */
-  .scene.pin .st-c{position:absolute;left:var(--gutter);right:var(--gutter);top:50%;transform:translateY(-50%)}
-  .scene.pin .stage{height:100dvh}
-  .scene.pin .st-a,.scene.pin .st-b{will-change:transform,opacity}
-  .scene:not(.pin) .glow{opacity:.85}
+  .scene .st-c h2{font:300 clamp(44px,9.4vw,172px)/.94 var(--sans);letter-spacing:-.045em;color:rgb(var(--hk));text-wrap:balance}
+  .scene .st-c p{max-width:46ch;color:rgba(var(--hk),.74);text-wrap:pretty}
+  .scene .glow{position:absolute;left:50%;top:50%;width:min(98vw,1240px);height:min(74vh,680px);transform:translate(-50%,-50%);pointer-events:none;z-index:0;background:radial-gradient(closest-side,rgba(255,96,156,.42),rgba(255,128,176,.18) 54%,transparent 78%);filter:blur(30px);opacity:0}
+  .w{display:inline-block;will-change:transform,opacity,filter}
+  .wi{display:inline-block}
+  /* con scroll fijo: una sola frase a la vez, centrada; sin él, quedan una tras otra */
+  .scene.pin .stage{height:100dvh;padding-top:0;padding-bottom:0;justify-content:center}
+  .scene.pin .st{position:absolute;left:var(--gutter);right:var(--gutter);top:50%;transform:translateY(-50%)}
+  .scene.pin .st-a{max-width:none;padding-right:20%}
+  .scene.pin .st-a .line{max-width:15ch}
+  .scene:not(.pin) .glow{opacity:.7}
 
   .tone-n{--tone:var(--gold);--tone-2:var(--vermilion)}
   .tone-f{--tone:var(--ember);--tone-2:#FFB27A}
@@ -372,10 +366,8 @@
 </head>
 <body>
 <a class="skip-link" href="#contenido">Saltar al contenido</a>
-<div class="prog" id="prog" aria-hidden="true"></div>
 
-<header class="topbar on-light" id="topbar">
-  <a class="wordmark" href="#inicio" aria-label="Triveni, ir al inicio">T<span>.</span></a>
+<header class="topbar" id="topbar">
   <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu"><span class="lab"><span>Menu</span><span>Cerrar</span></span><svg class="sakura" viewBox="-16 -16 32 32" aria-hidden="true"><g transform="rotate(0)"><path d="M0 0C-5.5-3.6-7.6-10-3.4-14.6L0-12 3.4-14.6C7.6-10 5.5-3.6 0 0Z"/></g><g transform="rotate(72)"><path d="M0 0C-5.5-3.6-7.6-10-3.4-14.6L0-12 3.4-14.6C7.6-10 5.5-3.6 0 0Z"/></g><g transform="rotate(144)"><path d="M0 0C-5.5-3.6-7.6-10-3.4-14.6L0-12 3.4-14.6C7.6-10 5.5-3.6 0 0Z"/></g><g transform="rotate(216)"><path d="M0 0C-5.5-3.6-7.6-10-3.4-14.6L0-12 3.4-14.6C7.6-10 5.5-3.6 0 0Z"/></g><g transform="rotate(288)"><path d="M0 0C-5.5-3.6-7.6-10-3.4-14.6L0-12 3.4-14.6C7.6-10 5.5-3.6 0 0Z"/></g><circle class="cen" r="1.5"/><path d="M0 0L2.0 -2.8" stroke-width=".6"/><path d="M0 0L3.2 1.1" stroke-width=".6"/><path d="M0 0L0.0 3.4" stroke-width=".6"/><path d="M0 0L-3.2 1.1" stroke-width=".6"/><path d="M0 0L-2.0 -2.8" stroke-width=".6"/></svg></button>
 </header>
 <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menú de Triveni" aria-hidden="true">
@@ -400,8 +392,9 @@
 
   <!-- ============ I · Presentación ============ -->
   <section class="sec s1" id="presentacion" data-bg="16 9 13" data-fg="244 217 212" data-body="205 183 186" data-muted="185 157 162" aria-label="Presentación de Triveni">
+    <div class="paper" id="paper">
+    <canvas class="hero-gl" id="heroGl" aria-hidden="true"></canvas>
     <div class="hero" id="inicio">
-      <canvas class="hero-gl" id="heroGl" aria-hidden="true"></canvas>
       <h1 class="hero-title" id="brand-title" aria-label="Triveni"><span class="lt" aria-hidden="true"><i style="--i:0">T</i></span><span class="lt" aria-hidden="true"><i style="--i:1">R</i></span><span class="lt" aria-hidden="true"><i style="--i:2">I</i></span><span class="lt" aria-hidden="true"><i style="--i:3">V</i></span><span class="lt" aria-hidden="true"><i style="--i:4">E</i></span><span class="lt" aria-hidden="true"><i style="--i:5">N</i></span><span class="lt" aria-hidden="true"><i style="--i:6">I</i></span></h1>
       <p class="hero-line"><span class="ln"><i style="--i:0">El pasado que inspira.</i></span><span class="ln"><i style="--i:1">El conocimiento que trasciende.</i></span></p>
       <p class="hero-kj" role="img" aria-label="Asia en chino, coreano y japonés"><span class="c" lang="zh" style="--i:0" aria-hidden="true">亚</span><span class="c" lang="ko" style="--i:1" aria-hidden="true">아</span><span class="c" lang="ja" style="--i:2" aria-hidden="true">亜</span></p>
@@ -410,16 +403,17 @@
     <div class="scene" id="triveni">
       <div class="stage">
         <div class="glow" aria-hidden="true"></div>
-        <h2 class="st-a" id="what-title"><span class="line">Tres ríos que se unen en <em>uno.</em></span> <span class="line">Entender Asia exige volver a sus fuentes.</span></h2>
-        <div class="st-b">
-          <p class="body">En la India, Triveni es el lugar donde confluyen tres ríos. Aquí nombra el punto de encuentro de tres proyectos del Club Kongzhi, cada uno con su propia voz y su propio diseño.</p>
-          <p class="body">Los une una misma convicción: entender Asia exige volver a sus fuentes, y el Perú universitario puede hacerlo con rigor.</p>
+        <h2 class="st st-a" id="what-title"><span class="line">Tres ríos que se unen en <em>uno.</em></span> <span class="line">Entender Asia exige volver a sus fuentes.</span></h2>
+        <div class="st st-b">
+          <p>En la India, Triveni es el lugar donde confluyen tres ríos. Aquí nombra el punto de encuentro de tres proyectos del Club Kongzhi, cada uno con su propia voz y su propio diseño.</p>
+          <p>Los une una misma convicción: entender Asia exige volver a sus fuentes, y el Perú universitario puede hacerlo con rigor.</p>
         </div>
-        <div class="st-c">
+        <div class="st st-c">
           <h2 id="vol-title">Tres maneras de leer <em>Asia</em></h2>
           <p class="lede">Cada proyecto tiene su propia voz y su propio diseño. Comparten una regla: toda afirmación remite a una fuente.</p>
         </div>
       </div>
+    </div>
     </div>
   </section>
 
@@ -599,14 +593,11 @@
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var y = document.querySelector('[data-year]'); if(y) y.textContent = new Date().getFullYear();
 
-  // Cabecera: clara sobre el hero (tinta oscura) y sólida al salir de él
-  var bar = document.getElementById('topbar'), heroEl = document.getElementById('inicio');
-  if('IntersectionObserver' in window && heroEl){
-    new IntersectionObserver(function(e){
-      var on = e[0].isIntersecting;
-      bar.classList.toggle('on-light', on); bar.classList.toggle('solid', !on); document.documentElement.classList.toggle('hero-on', on);
-    }, { rootMargin: '-68px 0px 0px 0px' }).observe(heroEl);
-  } else { bar.classList.remove('on-light'); bar.classList.add('solid'); document.documentElement.classList.remove('hero-on'); }
+  // El índice de capítulos se oculta mientras está el papel claro (hero y escena 2)
+  var paperEl = document.getElementById('paper');
+  if('IntersectionObserver' in window && paperEl){
+    new IntersectionObserver(function(e){ document.documentElement.classList.toggle('hero-on', e[0].isIntersecting); }, { rootMargin: '-68px 0px 0px 0px' }).observe(paperEl);
+  } else { document.documentElement.classList.remove('hero-on'); }
 
   // Titulares: se envuelven para subir desde una mascara
   document.querySelectorAll('.rise').forEach(function(h){ if(!h.querySelector('.ri')) h.innerHTML = '<span class="ri">' + h.innerHTML + '</span>'; });
@@ -708,28 +699,56 @@
     }
   });
 
-  // Escena 2: fija con el scroll. Tres ríos entra desde la izquierda, luego En la India, y al final
-  // Tres maneras de leer Asia se abre desde el centro con una luz rosa.
+  // Escena 2: fija con el scroll. Una sola frase a la vez; cada una se disuelve en humo y deja paso a la siguiente.
+  // Tres ríos entra desde la izquierda, luego En la India, y al final Tres maneras de leer Asia se abre desde el centro.
   var scene = document.getElementById('triveni');
   if(lenis && scene){
     scene.classList.add('pin');
-    var A = scene.querySelector('.st-a'), aLines = A.querySelectorAll('.line'), B = scene.querySelector('.st-b'), C = scene.querySelector('.st-c');
-    var cT = C.querySelector('h2'), cL = C.querySelector('p'), glow = scene.querySelector('.glow');
-    gsap.set(aLines, { x: function(){ return -Math.min(innerWidth * .26, 380); }, opacity: 0 });
-    gsap.set(B, { opacity: 0, y: 34 });
-    gsap.set(cT, { clipPath: 'inset(-30% 50% -30% 50%)', scale: .9 });
-    gsap.set(cL, { opacity: 0, y: 18 });
-    gsap.set(glow, { opacity: 0, scale: .7 });
-    gsap.to(aLines, { x: 0, opacity: 1, duration: 1.7, ease: 'power3.out', stagger: .22, scrollTrigger: { trigger: scene, start: 'top 62%', toggleActions: 'play none none reverse' } });
-    gsap.timeline({ scrollTrigger: { trigger: scene, start: 'top top', end: '+=380%', pin: true, scrub: .8, anticipatePin: 1, invalidateOnRefresh: true } })
-      .to({}, { duration: .5 })
-      .to(B, { opacity: 1, y: 0, duration: 1, ease: 'power2.out' })
-      .to({}, { duration: 1.1 })
-      .to([A, B], { opacity: 0, y: -46, duration: 1, ease: 'power2.in' })
-      .to(glow, { opacity: 1, scale: 1, duration: 1.5, ease: 'power2.out' }, '<.35')
-      .to(cT, { clipPath: 'inset(-30% -8% -30% -8%)', scale: 1, duration: 1.4, ease: 'power3.out' }, '<.15')
-      .to(cL, { opacity: 1, y: 0, duration: .9, ease: 'power2.out' }, '>-.35')
-      .to({}, { duration: .9 });
+    function words(el){
+      var out = [];
+      (function walk(n){
+        Array.prototype.slice.call(n.childNodes).forEach(function(c){
+          if(c.nodeType === 3){
+            var f = document.createDocumentFragment();
+            c.textContent.split(/(\s+)/).forEach(function(tok){
+              if(!tok) return;
+              if(/^\s+$/.test(tok)){ f.appendChild(document.createTextNode(' ')); return; }
+              var o = document.createElement('span'), i = document.createElement('span');
+              o.className = 'w'; i.className = 'wi'; i.textContent = tok; o.appendChild(i); f.appendChild(o); out.push(o);
+            });
+            n.replaceChild(f, c);
+          } else if(c.nodeType === 1 && c.nodeName !== 'BR'){ walk(c); }
+        });
+      })(el);
+      return out;
+    }
+    var A = scene.querySelector('.st-a'), B = scene.querySelector('.st-b'), C = scene.querySelector('.st-c');
+    var wA = words(A), wB = words(B), wC = words(C.querySelector('h2')), wCl = words(C.querySelector('p'));
+    var glow = scene.querySelector('.glow'), cT = C.querySelector('h2');
+    function rnd(a, b){ return function(){ return a + Math.random() * (b - a); }; }
+    /* humo al entrar: cada palabra llega desenfocada, desde abajo, y se condensa */
+    function smokeIn(from){ return Object.assign({ opacity: 0, filter: 'blur(20px)', y: rnd(14, 34), x: rnd(-18, 18), scale: 1.12, rotate: rnd(-3, 3) }, from || {}); }
+    var SMOKE_TO = { opacity: 1, filter: 'blur(0px)', y: 0, x: 0, scale: 1, rotate: 0, ease: 'power2.out' };
+    /* humo al salir: sube, se ensancha y se pierde */
+    function smokeOut(){ return { opacity: 0, filter: 'blur(24px)', y: rnd(-60, -24), x: rnd(18, 70), scale: 1.16, rotate: rnd(-4, 4), ease: 'power2.in' }; }
+    var wIn = function(arr, st){ return Object.assign({ stagger: { each: st, from: 'random' }, immediateRender: false }, SMOKE_TO); };
+    gsap.set([wA, wB, wC, wCl], smokeIn());
+    gsap.set(wA, { x: function(){ return -Math.min(innerWidth * .2, 300) + Math.random() * 40; } });
+    gsap.set(B, { autoAlpha: 1 }); gsap.set(glow, { opacity: 0, scale: .7 });
+    gsap.set(cT, { clipPath: 'inset(-30% 50% -30% 50%)' });
+    /* Tres ríos: entra por sí sola al acercarse la escena */
+    gsap.to(wA, Object.assign({ duration: 1.8, stagger: { each: .07, from: 'start' } }, SMOKE_TO, { scrollTrigger: { trigger: scene, start: 'top 62%', toggleActions: 'play none none reverse' } }));
+    var tl = gsap.timeline({ scrollTrigger: { trigger: scene, start: 'top top', end: '+=620%', pin: true, scrub: .8, anticipatePin: 1, invalidateOnRefresh: true } });
+    tl.to({}, { duration: 1.1 })
+      .to(wA.map(function(w){ return w.firstChild; }), Object.assign(smokeOut(), { duration: 1.2, stagger: { each: .05, from: 'random' }, immediateRender: false }))
+      .fromTo(wB, smokeIn({ x: rnd(-14, 14) }), Object.assign(wIn(wB, .035), { duration: 1.5 }), '>-.5')
+      .to({}, { duration: 1.5 })
+      .to(wB.map(function(w){ return w.firstChild; }), Object.assign(smokeOut(), { duration: 1.2, stagger: { each: .03, from: 'random' }, immediateRender: false }))
+      .to(glow, { opacity: 1, scale: 1, duration: 1.6, ease: 'power2.out' }, '>-.4')
+      .to(cT, { clipPath: 'inset(-30% -8% -30% -8%)', duration: 1.5, ease: 'power3.out' }, '<')
+      .fromTo(wC, smokeIn({ scale: .9, x: 0 }), Object.assign(wIn(wC, .12), { duration: 1.5 }), '<.1')
+      .fromTo(wCl, smokeIn(), Object.assign(wIn(wCl, .02), { duration: 1.2 }), '>-.5')
+      .to({}, { duration: 1.2 });
   }
 
   document.querySelectorAll('a[href^="#"]').forEach(function(a){
