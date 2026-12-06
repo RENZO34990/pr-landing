@@ -1,10 +1,10 @@
 /* Triveni · Hero: una superficie de piedra clara con grabados ocultos.
-   Debajo de la capa clara hay un grabado en relieve (paisaje de montañas, sol, pagoda y agua,
-   dibujado en un canvas al cargar; cambia en cada visita). Solo se descubre donde pasa el cursor,
-   como una mancha de agua que se seca, y de vez en cuando caen gotas y trazos que lo descubren un
-   poco. Nunca se revela por completo (el tope de revelado es 0,86 y el grabado es solo líneas).
+   Bajo la capa clara hay un grabado en relieve (engravings.js dibuja cinco: Asia, China, Japón,
+   Corea y los tres ríos; empieza siempre por Asia y se funde al siguiente cada pocos segundos).
+   Solo se descubre donde pasa el cursor, como una mancha de agua que se seca, y de vez en cuando
+   aparecen trazos que lo descubren un poco. Nunca se revela por completo (tope .8, solo líneas).
    WebGL con un solo fragment shader; los colores salen de palette.js (--hp papel, --hg surco).
-   Sin WebGL queda el papel liso; con movimiento reducido, un cuadro fijo con tres manchas. */
+   Sin WebGL queda el papel liso; con movimiento reducido, un cuadro fijo con tres trazos. */
 (function(){
   'use strict';
   var N = 28;
@@ -12,7 +12,7 @@
   var FRAG = [
     'precision highp float;',
     'uniform vec2 uR,uTexSz,uTexel;uniform float uT;',
-    'uniform sampler2D uE;uniform vec3 uPaper,uGroove;',
+    'uniform sampler2D uE,uE2;uniform float uMix;uniform vec3 uPaper,uGroove;',
     'uniform vec4 uP[' + N + '];uniform vec4 uQ[' + N + '];uniform vec4 uC;',
     'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
     'float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);',
@@ -20,8 +20,11 @@
     'float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return s;}',
     'vec2 texuv(vec2 uv){float asp=uR.x/uR.y,at=uTexSz.x/uTexSz.y;',
     '  if(asp>at)return vec2(uv.x,.5+(uv.y-.5)*at/asp);return vec2(.5+(uv.x-.5)*asp/at,uv.y);}',
-    'float eng(vec2 t){vec2 e=uTexel*1.5;',
+    'float eng1(vec2 t){vec2 e=uTexel*1.5;',
     '  return texture2D(uE,t).r*.4+(texture2D(uE,t+vec2(e.x,0.)).r+texture2D(uE,t-vec2(e.x,0.)).r+texture2D(uE,t+vec2(0.,e.y)).r+texture2D(uE,t-vec2(0.,e.y)).r)*.15;}',
+    'float eng2(vec2 t){vec2 e=uTexel*1.5;',
+    '  return texture2D(uE2,t).r*.4+(texture2D(uE2,t+vec2(e.x,0.)).r+texture2D(uE2,t-vec2(e.x,0.)).r+texture2D(uE2,t+vec2(0.,e.y)).r+texture2D(uE2,t-vec2(0.,e.y)).r)*.15;}',
+    'float eng(vec2 t){if(uMix<.002)return eng1(t);if(uMix>.998)return eng2(t);return mix(eng1(t),eng2(t),uMix);}',
     'float field(vec2 p,out vec2 disp){',
     '  float m=0.;disp=vec2(0.);',
     '  vec2 d0=p-uC.xy;m+=uC.w*exp(-dot(d0,d0)/(uC.z*uC.z));',
@@ -70,83 +73,6 @@
   }
   function mulberry(a){ return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 
-  /* ---- el grabado: líneas blancas sobre negro (la altura del relieve) ---- */
-  function engraving(W, H, rnd){
-    var c = document.createElement('canvas'); c.width = W; c.height = H;
-    var g = c.getContext('2d'), s = H / 1000, hor = H * .66, portrait = W < H;
-    g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
-    g.strokeStyle = '#fff'; g.fillStyle = '#000'; g.lineCap = 'round'; g.lineJoin = 'round';
-    var sx = W * (portrait ? .62 : .5 + rnd() * .3), sy = H * (.19 + rnd() * .09), R = H * (portrait ? .085 : .125);
-    var ph = rnd() * 6.28;
-
-    /* cielo: líneas finas que rodean el sol */
-    g.lineWidth = 1.3 * s;
-    for(var y = 14 * s; y < hor - 30 * s; y += 9.5 * s){
-      var on = false; g.beginPath();
-      for(var x = -12; x <= W + 12; x += 14 * s){
-        var yy = y + Math.sin(x / (120 * s) + y / (46 * s) + ph) * 1.7 * s, dx = x - sx, dy = yy - sy;
-        if(dx * dx + dy * dy < (R + 20 * s) * (R + 20 * s)){ on = false; continue; }
-        if(!on){ g.moveTo(x, yy); on = true; } else g.lineTo(x, yy);
-      }
-      g.stroke();
-    }
-    /* sol: anillos concéntricos */
-    g.lineWidth = 1.3 * s;
-    for(var r = 3 * s; r <= R; r += 5.4 * s){ g.beginPath(); g.arc(sx, sy, r, 0, 6.2832); g.stroke(); }
-    /* aves */
-    g.lineWidth = 1.7 * s;
-    for(var b = 0; b < 5; b++){
-      var bx = sx - R * (1.7 + rnd() * 1.4) - b * 26 * s, by = sy + (rnd() - .3) * R * 1.4 + b * 9 * s, k = (.7 + rnd() * .6) * s;
-      g.beginPath(); g.moveTo(bx - 10 * k, by); g.quadraticCurveTo(bx - 4 * k, by - 8 * k, bx, by); g.quadraticCurveTo(bx + 4 * k, by - 8 * k, bx + 10 * k, by); g.stroke();
-    }
-
-    /* montañas: tres capas, cada una borra a la anterior y se rellena con trama oblicua */
-    function ridge(base, amp){
-      var q = []; for(var i = 0; i < 6; i++) q.push(i % 2 ? rnd() * 6.28 : 1 + rnd() * 2.6);
-      return function(x){ var u = x / W, v = Math.sin(u * q[0] * 6.28 + q[1]) * .55 + Math.sin(u * q[2] * 6.28 + q[3]) * .3 + Math.sin(u * q[4] * 6.28 + q[5]) * .15; return base - amp * (.55 + .45 * v); };
-    }
-    var layers = [
-      { f: ridge(hor - 24 * s, 200 * s), sp: 8.5 * s, tilt: .62 },
-      { f: ridge(hor - 6 * s, 130 * s),  sp: 6.4 * s, tilt: .7 },
-      { f: ridge(hor + 2 * s, 66 * s),   sp: 4.6 * s, tilt: .8 }
-    ];
-    layers.forEach(function(L, li){
-      g.beginPath(); g.moveTo(-12, hor + 1);
-      for(var x = -12; x <= W + 12; x += 10 * s) g.lineTo(x, L.f(x));
-      g.lineTo(W + 12, hor + 1); g.closePath(); g.fill();
-      g.save(); g.clip(); g.lineWidth = (1.0 + li * .25) * s;
-      for(var d = -H; d < W + H; d += L.sp){ g.beginPath(); g.moveTo(d, 0); g.lineTo(d + H * L.tilt, H); g.stroke(); }
-      g.restore();
-      g.lineWidth = 2 * s; g.beginPath();
-      for(var x2 = -12; x2 <= W + 12; x2 += 10 * s){ var y2 = L.f(x2); if(x2 < 0) g.moveTo(x2, y2); else g.lineTo(x2, y2); }
-      g.stroke();
-      if(li === 1){ /* pagoda sobre la segunda cresta */
-        var px = W * (portrait ? .28 : .2 + rnd() * .22), pyb = L.f(px) + 2 * s;
-        g.lineWidth = 1.6 * s;
-        for(var t = 0; t < 5; t++){
-          var w = (30 - t * 4.2) * s, yt = pyb - t * 17 * s;
-          g.beginPath(); g.moveTo(px - w - 9 * s, yt); g.lineTo(px - w, yt - 10 * s); g.lineTo(px + w, yt - 10 * s); g.lineTo(px + w + 9 * s, yt); g.closePath(); g.fill(); g.stroke();
-          g.beginPath(); g.rect(px - w * .62, yt - 17 * s, w * 1.24, 7 * s); g.fill(); g.stroke();
-        }
-        g.beginPath(); g.moveTo(px, pyb - 5 * 17 * s - 8 * s); g.lineTo(px, pyb - 5 * 17 * s - 34 * s); g.stroke();
-      }
-    });
-
-    /* agua: líneas que se abren hacia abajo; el reflejo del sol queda cortado */
-    g.lineWidth = 1.3 * s;
-    for(var wy = hor + 12 * s; wy < H + 10; wy += (6.5 + (wy - hor) / H * 11) * s){
-      g.beginPath(); var wo = false, depth = wy - hor;
-      for(var wx = -12; wx <= W + 12; wx += 15 * s){
-        var wyy = wy + Math.sin(wx / (70 * s + depth * .22) + wy * .03 + ph) * (1.1 * s + depth * .012);
-        var inRef = Math.abs(wx - sx) < R * .95 + depth * .16;
-        if(inRef && rnd() < .55){ wo = false; continue; }
-        if(!wo){ g.moveTo(wx, wyy); wo = true; } else g.lineTo(wx, wyy);
-      }
-      g.stroke();
-    }
-    return c;
-  }
-
   function Hero(cv, still){
     var gl = cv.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' }) || cv.getContext('experimental-webgl');
     if(!gl) return null;
@@ -159,23 +85,56 @@
     var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
     var loc = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    var U = {}; ['uR','uTexSz','uTexel','uT','uE','uPaper','uGroove','uP','uQ','uC'].forEach(function(k){ U[k] = gl.getUniformLocation(pr, k); });
+    var U = {}; ['uR','uTexSz','uTexel','uT','uE','uE2','uMix','uPaper','uGroove','uP','uQ','uC'].forEach(function(k){ U[k] = gl.getUniformLocation(pr, k); });
 
     var portrait = innerHeight > innerWidth, small = Math.min(screen.width, innerWidth) < 760;
     var TW = portrait ? 1080 : 2048, TH = portrait ? 1920 : 1152;
     if(small && !portrait){ TW = 1600; TH = 900; }
-    var rnd = mulberry((Math.random() * 1e9) | 0);
-    var tex = gl.createTexture(); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex);
+    var EN = window.TriveniEngravings;
+    if(!EN) return null;
+    var seed = (Math.random() * 1e9) | 0, T = [gl.createTexture(), gl.createTexture()], cA = 0, cB = 1, idx = 0;
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, engraving(TW, TH, rnd));
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    gl.uniform1i(U.uE, 0); gl.uniform2f(U.uTexSz, TW, TH); gl.uniform2f(U.uTexel, 1 / TW, 1 / TH);
+    function setup(unit, tx){
+      gl.activeTexture(unit); gl.bindTexture(gl.TEXTURE_2D, tx);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    }
+    function load(unit, tx, i){
+      gl.activeTexture(unit); gl.bindTexture(gl.TEXTURE_2D, tx);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, EN.draw(i, TW, TH, seed + i * 977));
+    }
+    setup(gl.TEXTURE0, T[0]); setup(gl.TEXTURE1, T[1]);
+    load(gl.TEXTURE0, T[0], 0);                                  /* el primero es siempre Asia */
+    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, T[1]);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0,0,0,255]));
+    gl.uniform1i(U.uE, 0); gl.uniform1i(U.uE2, 1); gl.uniform1f(U.uMix, 0);
+    gl.uniform2f(U.uTexSz, TW, TH); gl.uniform2f(U.uTexel, 1 / TW, 1 / TH);
+
+    /* ciclo de grabados: se mantiene, se prepara el siguiente a mitad y se funde despacio */
+    var HOLD = 9, FADE = 2.8, tPrep = 3.4, tFade = HOLD, prepared = false, fading = false, mixv = 0;
+    function cycle(now){
+      if(still) return;
+      if(!prepared && !fading && now > tPrep){
+        idx = (idx + 1) % EN.count; load(gl.TEXTURE1, T[cB], idx); prepared = true;
+      }
+      if(prepared && !fading && now > tFade){ fading = true; }
+      if(fading){
+        var u = (now - tFade) / FADE; if(u > 1) u = 1;
+        mixv = u * u * (3 - 2 * u); gl.uniform1f(U.uMix, mixv);
+        if(u >= 1){
+          var t = cA; cA = cB; cB = t;
+          gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, T[cA]);
+          gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, T[cB]);
+          mixv = 0; gl.uniform1f(U.uMix, 0);
+          fading = false; prepared = false; tPrep = now + HOLD * .38; tFade = now + HOLD;
+        }
+      }
+    }
 
     var scale = small ? .55 : .7, W = 0, H = 0, asp = 1;
     var P = new Float32Array(N * 4), Q = new Float32Array(N * 4), slot = 0;
     var cur = { x: 0, y: 0, r: .13, w: 0, tx: 0, ty: 0, tw: 0, init: false };
-    var t0 = performance.now(), run = false, raf = 0, visible = true, lastTrail = null, nextStroke = 2.4;
+    var t0 = performance.now(), run = false, raf = 0, visible = true, lastTrail = null, nextStroke = 1.4;
 
     function stamp(kind, x, y, r, life, str, ang, now){
       var i = slot++ % N;
@@ -207,9 +166,10 @@
           var dx = cur.x - lastTrail.x, dy = cur.y - lastTrail.y;
           if(dx * dx + dy * dy > .045 * .045){ stamp(0, cur.x, cur.y, .1, 2.4, .62, 0, now); lastTrail = { x: cur.x, y: cur.y }; }
         }
+        cycle(now);
         if(now > nextStroke){
           stamp(2, (Math.random() - .5) * asp * .8, (Math.random() - .5) * .7, .05 + Math.random() * .025, 3.1, .85, Math.random() * 6.283, now);
-          nextStroke = now + 2.2 + Math.random() * 2.4;
+          nextStroke = now + 1.9 + Math.random() * 2.2;
         }
       }
       gl.uniform1f(U.uT, now);

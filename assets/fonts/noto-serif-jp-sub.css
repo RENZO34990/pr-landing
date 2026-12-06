@@ -1,3 +1,7 @@
 /* Noto Serif JP (SIL OFL), subconjunto con los pocos caracteres usados en Triveni: 亜細典鍛魂中日韓一二三四五 */
 @font-face{font-family:'Noto Serif JP Sub';font-style:normal;font-display:swap;font-weight:300;src:url(files/noto-serif-jp-sub-300.woff2) format('woff2');}
 @font-face{font-family:'Noto Serif JP Sub';font-style:normal;font-display:swap;font-weight:400;src:url(files/noto-serif-jp-sub-400.woff2) format('woff2');}
+/* Mismos pesos, subconjuntos de la variante china simplificada (亚) y la coreana (아시) */
+@font-face{font-family:'Noto Serif SC Sub';font-style:normal;font-display:swap;font-weight:300;src:url(files/noto-serif-sc-sub-300.woff2) format('woff2');}
+@font-face{font-family:'Noto Serif SC Sub';font-style:normal;font-display:swap;font-weight:400;src:url(files/noto-serif-sc-sub-400.woff2) format('woff2');}
+@font-face{font-family:'Noto Serif KR Sub';font-style:normal;font-display:swap;font-weight:300;src:url(files/noto-serif-kr-sub-300.woff2) format('woff2');}
