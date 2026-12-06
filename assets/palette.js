@@ -53,7 +53,8 @@
   st.setProperty('--eyebrow', hex(col(wh-8,.7,.76)));
   st.setProperty('--bg0', shift([16,9,13],1).join(','));
   /* hero claro: piedra, tinta y color del surco del grabado */
-  st.setProperty('--hp', col(wh,.07,.79).join(','));
+  /* capa de piedra con un tinte rosado (tono propio, apenas movido por el tema) */
+  st.setProperty('--hp', col(348 + (wh - 338) * .12, .12, .8).join(','));
   st.setProperty('--hk', col(wh,.35,.075).join(','));
   st.setProperty('--hg', col(wh,.55,.36).join(','));
 

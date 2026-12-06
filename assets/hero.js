@@ -175,7 +175,7 @@
     var scale = small ? .55 : .7, W = 0, H = 0, asp = 1;
     var P = new Float32Array(N * 4), Q = new Float32Array(N * 4), slot = 0;
     var cur = { x: 0, y: 0, r: .13, w: 0, tx: 0, ty: 0, tw: 0, init: false };
-    var t0 = performance.now(), run = false, raf = 0, visible = true, lastTrail = null, nextDrop = 1.1, nextStroke = 2.4;
+    var t0 = performance.now(), run = false, raf = 0, visible = true, lastTrail = null, nextStroke = 2.4;
 
     function stamp(kind, x, y, r, life, str, ang, now){
       var i = slot++ % N;
@@ -207,13 +207,9 @@
           var dx = cur.x - lastTrail.x, dy = cur.y - lastTrail.y;
           if(dx * dx + dy * dy > .045 * .045){ stamp(0, cur.x, cur.y, .1, 2.4, .62, 0, now); lastTrail = { x: cur.x, y: cur.y }; }
         }
-        if(now > nextDrop){
-          stamp(1, (Math.random() - .5) * asp * .86, (Math.random() - .5) * .8, .075 + Math.random() * .04, 3.6, .82, 0, now);
-          nextDrop = now + 1.7 + Math.random() * 2.1;
-        }
         if(now > nextStroke){
           stamp(2, (Math.random() - .5) * asp * .8, (Math.random() - .5) * .7, .05 + Math.random() * .025, 3.1, .85, Math.random() * 6.283, now);
-          nextStroke = now + 3.2 + Math.random() * 3;
+          nextStroke = now + 2.2 + Math.random() * 2.4;
         }
       }
       gl.uniform1f(U.uT, now);
@@ -228,7 +224,7 @@
     colors(); size();
     if(still){
       /* cuadro fijo: tres manchas a medio revelar */
-      stamp(1, -.34 * asp, .12, .11, 99, .8, 0, 6.9); stamp(1, .28 * asp, -.18, .09, 99, .7, 0, 6.6); stamp(2, -.05 * asp, .3, .06, 99, .85, .5, 6.2);
+      stamp(2, -.34 * asp, .12, .07, 99, .85, .35, 6.9); stamp(2, .22 * asp, -.2, .065, 99, .8, 2.6, 6.6); stamp(2, -.05 * asp, .3, .06, 99, .85, .5, 6.2);
       Q[2] = Q[6] = Q[10] = 99;
     }
     window.addEventListener('resize', function(){ size(); if(still || !run) frameAt(still ? 7 : (performance.now() - t0) / 1000); });
@@ -236,10 +232,6 @@
       var f = toField(e.clientX, e.clientY);
       if(f.inside){ cur.tx = f.x; cur.ty = f.y; cur.tw = .82; if(!cur.init){ cur.x = f.x; cur.y = f.y; cur.init = true; } }
       else { cur.tw = 0; lastTrail = null; }
-    }, { passive: true });
-    window.addEventListener('pointerdown', function(e){
-      var f = toField(e.clientX, e.clientY);
-      if(f.inside && !still) stamp(1, f.x, f.y, .095, 3.4, .9, 0, (performance.now() - t0) / 1000);
     }, { passive: true });
     document.addEventListener('mouseleave', function(){ cur.tw = 0; lastTrail = null; });
     if('IntersectionObserver' in window) new IntersectionObserver(function(es){
