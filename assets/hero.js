@@ -12,7 +12,7 @@
   var FRAG = [
     'precision highp float;',
     'uniform vec2 uR,uTexSz,uTexel;uniform float uT;',
-    'uniform sampler2D uE,uE2;uniform float uMix;uniform vec3 uPaper,uGroove;',
+    'uniform sampler2D uE,uE2;uniform float uMix,uDark,uFl;uniform vec3 uPaper,uGroove,uGlow,uWarp;',
     'uniform vec4 uP[' + N + '];uniform vec4 uQ[' + N + '];uniform vec4 uC;',
     'float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
     'float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);',
@@ -53,13 +53,18 @@
     '  float e=fbm(p*5.5+vec2(uT*.03,0.));m*=.55+.95*e;',
     '  float r=smoothstep(.12,.95,m)*.8;',
     '  vec2 t=texuv(uv)+disp;',
+    '  if(uWarp.x>0.){if(uWarp.z<.5){t+=vec2(sin(p.y*uWarp.y+uT*1.1),cos(p.x*uWarp.y*.8-uT*.9))*uWarp.x;}',
+    '    else{t+=vec2(fbm(vec2(p.x*uWarp.y,p.y*uWarp.y*.6-uT*.8))-.5,fbm(p*uWarp.y+9.-vec2(0.,uT*.6))-.5)*uWarp.x*2.;}}',
     '  vec2 L=vec2(-.7,.7)*uTexel*2.4;',
     '  float hh=eng(t),hl=eng(t+L),hd=eng(t-L);',
     '  float relief=hd-hl;',
     '  float mott=fbm(p*2.2+3.)*.55+fbm(p*9.)*.25;',
     '  vec3 col=uPaper*(.955+.09*mott);',
     '  col+=(h(gl_FragCoord.xy+fract(uT)*53.)-.5)*.022;',
-    '  col+=r*relief*.62;',
+    '  col+=r*relief*.62*mix(vec3(1.),uGlow*1.5,uDark);',
+    '  float lit=r*smoothstep(.15,.85,hh);',
+    '  float fl=1.-uFl+uFl*(.35+.9*n(vec2(uT*4.+p.x*7.,p.y*7.-uT*2.5)));',
+    '  col+=uGlow*lit*fl*.7*uDark;',
     '  col=mix(col,col*uGroove,r*smoothstep(.12,.85,hh)*.5);',
     '  col*=1.-r*(1.-r)*.07;',
     '  col*=1.-.07*dot(uv-.5,uv-.5)*2.;',
@@ -73,7 +78,8 @@
   }
   function mulberry(a){ return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 
-  function Hero(cv, still){
+  function Hero(cv, still, o){
+    o = o || {};
     var gl = cv.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' }) || cv.getContext('experimental-webgl');
     if(!gl) return null;
     function sh(t, s){ var o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return gl.getShaderParameter(o, gl.COMPILE_STATUS) ? o : (window.console && console.warn(gl.getShaderInfoLog(o)), null); }
@@ -85,14 +91,14 @@
     var buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
     var loc = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    var U = {}; ['uR','uTexSz','uTexel','uT','uE','uE2','uMix','uPaper','uGroove','uP','uQ','uC'].forEach(function(k){ U[k] = gl.getUniformLocation(pr, k); });
+    var U = {}; ['uR','uTexSz','uTexel','uT','uE','uE2','uMix','uPaper','uGroove','uGlow','uWarp','uDark','uFl','uP','uQ','uC'].forEach(function(k){ U[k] = gl.getUniformLocation(pr, k); });
 
     var portrait = innerHeight > innerWidth, small = Math.min(screen.width, innerWidth) < 760;
     var TW = portrait ? 1080 : 2048, TH = portrait ? 1920 : 1152;
     if(small && !portrait){ TW = 1600; TH = 900; }
     var EN = window.TriveniEngravings;
     if(!EN) return null;
-    var seed = (Math.random() * 1e9) | 0, T = [gl.createTexture(), gl.createTexture()], cA = 0, cB = 1, idx = 0;
+    var themes = o.themes || null, thName = o.theme || 'asia', setName = (themes && themes[thName] && themes[thName].set) || o.set || 'asia', seed = (Math.random() * 1e9) | 0, T = [gl.createTexture(), gl.createTexture()], cA = 0, cB = 1, idx = 0;
     gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
     function setup(unit, tx){
       gl.activeTexture(unit); gl.bindTexture(gl.TEXTURE_2D, tx);
@@ -101,7 +107,7 @@
     }
     function load(unit, tx, i){
       gl.activeTexture(unit); gl.bindTexture(gl.TEXTURE_2D, tx);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, EN.draw(i, TW, TH, seed + i * 977));
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, EN.drawSet ? EN.drawSet(setName, i, TW, TH, seed + i * 977) : EN.draw(i, TW, TH, seed + i * 977));
     }
     setup(gl.TEXTURE0, T[0]); setup(gl.TEXTURE1, T[1]);
     load(gl.TEXTURE0, T[0], 0);                                  /* el primero es siempre Asia */
@@ -111,11 +117,17 @@
     gl.uniform2f(U.uTexSz, TW, TH); gl.uniform2f(U.uTexel, 1 / TW, 1 / TH);
 
     /* ciclo de grabados: se mantiene, se prepara el siguiente a mitad y se funde despacio */
-    var HOLD = 9, FADE = 2.8, tPrep = 3.4, tFade = HOLD, prepared = false, fading = false, mixv = 0;
+    var HOLDX = 0, HOLD = 9, FADE = 2.8, tPrep = 3.4, tFade = HOLD, prepared = false, fading = false, mixv = 0, lastNow = 0, pending = null;
+    function setSize(){ return EN.size ? EN.size(setName) : EN.count; }
     function cycle(now){
       if(still) return;
-      if(!prepared && !fading && now > tPrep){
-        idx = (idx + 1) % EN.count; load(gl.TEXTURE1, T[cB], idx); prepared = true;
+      lastNow = now;
+      if(pending && !fading){
+        /* cambio de conjunto: se carga ya su primer grabado y se funde enseguida */
+        setName = pending; pending = null; idx = 0; load(gl.TEXTURE1, T[cB], 0); prepared = true; tFade = now; HOLDX = HOLD;
+      }
+      if(!prepared && !fading && now > tPrep && setSize() > 1){
+        idx = (idx + 1) % setSize(); load(gl.TEXTURE1, T[cB], idx); prepared = true;
       }
       if(prepared && !fading && now > tFade){ fading = true; }
       if(fading){
@@ -151,11 +163,26 @@
       if(w !== W || h !== H){ W = cv.width = w; H = cv.height = h; gl.viewport(0, 0, W, H); gl.uniform2f(U.uR, W, H); }
       asp = W / H;
     }
-    function colors(){
-      gl.uniform3fv(U.uPaper, rgb('--hp', [.78,.77,.77]));
+    /* tema: papel claro (variables CSS) o fondo oscuro con brillo propio; al cambiar de tema los valores se funden */
+    function themeVals(name){
+      var d = (themes && themes[name]) || {};
+      if(d.paper) return { paper: d.paper, groove: [.7,.7,.7], glow: d.glow || [1,1,1], dark: 1, warp: d.warp || 0, wf: d.warpFreq || 10, wm: d.warpMode || 0, fl: d.flick || 0 };
       var gr = rgb('--hg', [.45,.2,.3]);
-      gl.uniform3fv(U.uGroove, [.6 + gr[0] * .3, .6 + gr[1] * .3, .6 + gr[2] * .3]);
+      return { paper: rgb('--hp', [.78,.77,.77]), groove: [.6 + gr[0] * .3, .6 + gr[1] * .3, .6 + gr[2] * .3], glow: [0,0,0], dark: 0, warp: 0, wf: 10, wm: 0, fl: 0 };
     }
+    function copyTh(v){ return { paper: v.paper.slice(), groove: v.groove.slice(), glow: v.glow.slice(), dark: v.dark, warp: v.warp, wf: v.wf, wm: v.wm, fl: v.fl }; }
+    var tv = themeVals(thName), cc = copyTh(tv);
+    function stepTheme(dt){
+      var k = dt >= 9 ? 1 : 1 - Math.exp(-dt * 2.4), i;
+      function L(a, b){ return a + (b - a) * k; }
+      for(i = 0; i < 3; i++){ cc.paper[i] = L(cc.paper[i], tv.paper[i]); cc.groove[i] = L(cc.groove[i], tv.groove[i]); cc.glow[i] = L(cc.glow[i], tv.glow[i]); }
+      cc.dark = L(cc.dark, tv.dark); cc.fl = L(cc.fl, tv.fl); cc.wf = L(cc.wf, tv.wf);
+      /* el movimiento cambia de tipo solo cuando casi se ha apagado */
+      if(cc.wm !== tv.wm){ cc.warp = L(cc.warp, 0); if(cc.warp < .0006){ cc.wm = tv.wm; } } else cc.warp = L(cc.warp, tv.warp);
+      gl.uniform3fv(U.uPaper, cc.paper); gl.uniform3fv(U.uGroove, cc.groove); gl.uniform3fv(U.uGlow, cc.glow);
+      gl.uniform1f(U.uDark, cc.dark); gl.uniform1f(U.uFl, cc.fl); gl.uniform3f(U.uWarp, cc.warp, cc.wf, cc.wm);
+    }
+    function colors(){ stepTheme(99); }
     function frameAt(tNow){
       /* tNow en segundos */
       var now = tNow;
@@ -172,6 +199,7 @@
           nextStroke = now + 1.9 + Math.random() * 2.2;
         }
       }
+      stepTheme(Math.min(.1, now - (frameAt.prev || now))); frameAt.prev = now;
       gl.uniform1f(U.uT, now);
       gl.uniform4f(U.uC, cur.x, cur.y, cur.r, cur.w);
       gl.uniform4fv(U.uP, P); gl.uniform4fv(U.uQ, Q);
@@ -196,21 +224,28 @@
     document.addEventListener('mouseleave', function(){ cur.tw = 0; lastTrail = null; });
     if('IntersectionObserver' in window) new IntersectionObserver(function(es){
       visible = es[0].isIntersecting; if(visible && run && !raf && !still) raf = requestAnimationFrame(draw); else if(!visible && raf){ cancelAnimationFrame(raf); raf = 0; }
-    }).observe(cv);
+    }).observe(cv.parentElement || cv);
     document.addEventListener('visibilitychange', function(){ if(document.hidden){ if(raf){ cancelAnimationFrame(raf); raf = 0; } } else if(run && visible && !still) raf = requestAnimationFrame(draw); });
     cv.addEventListener('webglcontextlost', function(e){ e.preventDefault(); stop(); cv.classList.remove('on'); });
 
     return {
       play: function(){ start(); },
-      freeze: function(){ stop(); frameAt(7); }
+      freeze: function(){ stop(); frameAt(7); },
+      setSet: function(name){ if(!name) return; if(name === setName){ pending = null; } else pending = name; },
+      setTheme: function(name){
+        if(!themes || !themes[name] || name === thName) return;
+        thName = name; tv = themeVals(name); var s = themes[name].set;
+        if(still){ cc = copyTh(tv); setName = s || setName; idx = 0; load(gl.TEXTURE0, T[cA], 0); colors(); frameAt(7); return; }
+        if(s) this.setSet(s);
+      }
     };
   }
 
   window.TriveniHero = {
-    init: function(id){
+    init: function(id, o){
       var cv = document.getElementById(id); if(!cv) return null;
       var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var h; try { h = Hero(cv, reduce); } catch(e){ h = null; if(window.console) console.warn(e); }
+      var h; try { h = Hero(cv, reduce, o); } catch(e){ h = null; if(window.console) console.warn(e); }
       if(!h) return null;
       if(reduce) h.freeze(); else h.play();
       requestAnimationFrame(function(){ cv.classList.add('on'); });

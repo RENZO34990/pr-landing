@@ -408,9 +408,15 @@
   }
 
   var FN = [asia, china, japan, korea, rivers];
+  var SETS = { asia: FN.map(function(f){ return f; }) };
   window.TriveniEngravings = {
     count: FN.length,
     names: ['Asia', 'China', 'Japón', 'Corea', 'Los tres ríos'],
-    draw: function(i, W, H, seed){ return FN[((i % FN.length) + FN.length) % FN.length](W, H, mulberry(seed | 0)); }
+    draw: function(i, W, H, seed){ return FN[((i % FN.length) + FN.length) % FN.length](W, H, mulberry(seed | 0)); },
+    /* otros conjuntos (engravings2.js los añade): tres, tierra, fuego, agua */
+    add: function(name, fns){ SETS[name] = fns; },
+    size: function(name){ return (SETS[name] || FN).length; },
+    drawSet: function(name, i, W, H, seed){ var L = SETS[name] || FN; return L[((i % L.length) + L.length) % L.length](W, H, mulberry(seed | 0)); },
+    prep: prep, orb: orb, rng: mulberry
   };
 })();
