@@ -217,14 +217,12 @@
   .ch-f{--cg:23 9 8;--ci:252 230 214;--ca:255 128 56;--nx:6 19 23}
   .ch-a{--cg:6 19 23;--ci:224 247 241;--ca:108 216 202;--nx:var(--bg)}
   .ch-stage{position:relative;z-index:1;min-height:100dvh;padding:clamp(96px,14vh,160px) var(--gutter);display:flex;flex-direction:column;gap:clamp(40px,7vh,80px)}
-  .ch-tag{font:500 12px/1.6 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:rgb(var(--ca))}
-  .ch-tag::before{content:"";display:block;width:48px;height:1px;background:rgb(var(--ca));margin-bottom:18px}
-  .ch-name{font:300 clamp(72px,min(11vw,17vh),210px)/.9 var(--sans);letter-spacing:-.055em;margin:.04em 0 0;color:rgb(var(--ci))}
+  .ch-name{font:300 clamp(88px,min(15.5vw,27vh),310px)/.9 var(--sans);letter-spacing:-.055em;margin:.04em 0 0;color:rgb(var(--ci))}
   .ch-name a{position:relative;display:inline-block;color:inherit;text-decoration:none}
   .ch-name a::after{content:"";position:absolute;left:0;right:0;bottom:.02em;height:2px;background:rgb(var(--ca));transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease-ed)}
   @media (hover:hover){.ch-name a:hover::after{transform:scaleX(1)}}
   .ch-name a:focus-visible{outline:2px solid rgb(var(--ca));outline-offset:6px}
-  .ch-fx{position:relative;width:100%;height:min(40vh,400px);margin-top:clamp(14px,3vh,34px)}
+  .ch-fx{position:relative;width:100%;height:min(50vh,490px);margin-top:clamp(14px,3vh,34px)}
   .fx-box{position:absolute;inset:0}
   .fx{width:100%;height:100%;overflow:visible;fill:none;stroke:rgb(var(--ca));stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
   .sparks{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -236,9 +234,26 @@
   .fx-a .rp circle{opacity:0;animation:ripple 7.5s cubic-bezier(.2,.5,.3,1) infinite}
   .fx-a .rp circle:nth-child(2){animation-delay:1.5s}.fx-a .rp circle:nth-child(3){animation-delay:3s}.fx-a .rp circle:nth-child(4){animation-delay:4.5s}.fx-a .rp circle:nth-child(5){animation-delay:6s}
   @keyframes ripple{0%{transform:scale(.08);opacity:.85}100%{transform:scale(1);opacity:0}}
-  .fx-a .lo{animation:lotusFloat 8s ease-in-out infinite}
-  @keyframes lotusFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
   .fx-f path.dr{filter:drop-shadow(0 0 6px rgba(255,120,50,.45))}
+  /* figuras vivas: rayos que giran, llamas que titilan, loto que respira; un trazo de luz recorre los contornos */
+  .fx-n .rays{transform-box:fill-box;transform-origin:center;animation:spin 80s linear infinite}
+  .fx-n .rays line{stroke-width:1;opacity:.6}
+  .fx-n .rays line:nth-child(odd){opacity:.3}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .fx-f path.fl{transform-box:fill-box;transform-origin:50% 100%;animation:flick 2.6s ease-in-out infinite;animation-delay:var(--d,0s)}
+  @keyframes flick{0%,100%{transform:scale(1,1) skewX(0)}22%{transform:scale(.96,1.06) skewX(2.2deg)}48%{transform:scale(1.03,.95) skewX(-1.6deg)}74%{transform:scale(.98,1.04) skewX(1.2deg)}}
+  .fx-f{animation:heat 3.4s ease-in-out infinite}
+  @keyframes heat{0%,100%{filter:drop-shadow(0 0 3px rgba(255,110,40,.25))}50%{filter:drop-shadow(0 0 16px rgba(255,120,50,.6))}}
+  .fx-a .lo{transform-box:fill-box;transform-origin:50% 100%;animation:lotusFloat 7s ease-in-out infinite;filter:drop-shadow(0 0 10px rgba(108,216,202,.38))}
+  @keyframes lotusFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-10px) scale(1.04)}}
+  .fx-a ellipse{transform-box:fill-box;transform-origin:center;animation:swell 5s ease-in-out infinite}
+  .fx-a ellipse:nth-of-type(2){animation-delay:-1.6s}.fx-a ellipse:nth-of-type(3){animation-delay:-3.2s}
+  @keyframes swell{0%,100%{transform:scale(1,1);opacity:.7}50%{transform:scale(1.09,1.5);opacity:.3}}
+  .fx .tr{stroke:rgb(var(--ci));stroke-width:2.2;stroke-dasharray:.06 .94;stroke-dashoffset:0;animation:trace 6.5s linear infinite;animation-delay:var(--d,0s);filter:drop-shadow(0 0 5px rgb(var(--ca)))}
+  @keyframes trace{to{stroke-dashoffset:-1}}
+  .trs{opacity:0}
+  .chapter:not(.pin) .trs{opacity:1}
+  @media (prefers-reduced-motion:reduce){.fx,.fx *{animation:none!important}.trs{display:none}}
   .ch-right{display:grid;max-width:34em}
   .ch-ph{grid-area:1/1;align-self:center;font:400 clamp(22px,2.5vw,40px)/1.28 var(--serif);letter-spacing:-.01em;text-wrap:balance;color:rgb(var(--ci))}
   .ch-ph em{font-style:italic;color:rgb(var(--ca))}
@@ -250,7 +265,7 @@
   @media (hover:hover){.ch-plate .cta:hover{color:#fff;border-color:#fff}}
   /* con scroll fijo: escena a pantalla completa; el nombre y el efecto a la izquierda, una frase a la vez a la derecha, y al final la lámina centrada */
   .chapter.pin .ch-stage{height:100dvh;min-height:0;padding:0;display:block}
-  .chapter.pin .ch-left{position:absolute;left:var(--gutter);top:50%;transform:translateY(-50%);width:min(47vw,780px)}
+  .chapter.pin .ch-left{position:absolute;left:var(--gutter);top:50%;transform:translateY(-50%);width:min(54vw,900px)}
   .chapter.pin .ch-right{position:absolute;right:var(--gutter);top:50%;transform:translateY(-50%);width:min(38vw,540px)}
   .chapter.pin .ch-plate{position:absolute;right:var(--gutter);top:50%;width:min(38vw,540px);transform:translateY(-50%)}
   .chapter:not(.pin) .ch-right{display:block}
@@ -296,8 +311,8 @@
     .art{aspect-ratio:4/3}
     .topbar{height:60px}
     .chapter.pin .ch-left{top:calc(60px + 4vh);transform:none;width:calc(100% - 2 * var(--gutter))}
-    .chapter.pin .ch-name{font-size:clamp(56px,17vw,120px)}
-    .chapter.pin .ch-fx{height:24vh;margin-top:10px}
+    .chapter.pin .ch-name{font-size:clamp(64px,22vw,140px)}
+    .chapter.pin .ch-fx{height:30vh;margin-top:10px}
     .chapter.pin .ch-right{top:auto;bottom:9vh;transform:none;width:calc(100% - 2 * var(--gutter))}
     .ch-ph{font-size:clamp(19px,5.4vw,26px)}
     .cl-names li{grid-template-columns:36px 1fr;row-gap:2px}
@@ -379,16 +394,15 @@
     <section data-theme="tierra" class="chapter ch-n tone-n" id="nalanda" aria-labelledby="nalanda-title">
       <div class="ch-stage">
         <div class="ch-left">
-          <p class="ch-tag">Volumen I · Biblioteca</p>
           <h2 class="ch-name" id="nalanda-title"><a href="https://renzo34990.github.io/gengis-biblioteca/index.html?desde=triveni" data-cursor="Entrar" aria-label="Entrar a Nalanda">Nalanda</a></h2>
           <div class="ch-fx"><div class="fx-box"><svg class="fx fx-n" viewBox="0 0 600 380" preserveAspectRatio="xMinYMid meet" aria-hidden="true">
-            <g class="sun"><circle cx="300" cy="62" r="20"/><circle cx="300" cy="62" r="34" opacity=".5"/><circle cx="300" cy="62" r="50" opacity=".24"/></g>
+            <g class="solar"><g class="rays"><line x1="358.0" y1="62.0" x2="382.0" y2="62.0"/><line x1="356.5" y1="74.9" x2="368.2" y2="77.6"/><line x1="352.3" y1="87.2" x2="373.9" y2="97.6"/><line x1="345.3" y1="98.2" x2="354.7" y2="105.6"/><line x1="336.2" y1="107.3" x2="351.1" y2="126.1"/><line x1="325.2" y1="114.3" x2="330.4" y2="125.1"/><line x1="312.9" y1="118.5" x2="318.2" y2="141.9"/><line x1="300.0" y1="120.0" x2="300.0" y2="132.0"/><line x1="287.1" y1="118.5" x2="281.8" y2="141.9"/><line x1="274.8" y1="114.3" x2="269.6" y2="125.1"/><line x1="263.8" y1="107.3" x2="248.9" y2="126.1"/><line x1="254.7" y1="98.2" x2="245.3" y2="105.6"/><line x1="247.7" y1="87.2" x2="226.1" y2="97.6"/><line x1="243.5" y1="74.9" x2="231.8" y2="77.6"/><line x1="242.0" y1="62.0" x2="218.0" y2="62.0"/><line x1="243.5" y1="49.1" x2="231.8" y2="46.4"/><line x1="247.7" y1="36.8" x2="226.1" y2="26.4"/><line x1="254.7" y1="25.8" x2="245.3" y2="18.4"/><line x1="263.8" y1="16.7" x2="248.9" y2="-2.1"/><line x1="274.8" y1="9.7" x2="269.6" y2="-1.1"/><line x1="287.1" y1="5.5" x2="281.8" y2="-17.9"/><line x1="300.0" y1="4.0" x2="300.0" y2="-8.0"/><line x1="312.9" y1="5.5" x2="318.2" y2="-17.9"/><line x1="325.2" y1="9.7" x2="330.4" y2="-1.1"/><line x1="336.2" y1="16.7" x2="351.1" y2="-2.1"/><line x1="345.3" y1="25.8" x2="354.7" y2="18.4"/><line x1="352.3" y1="36.8" x2="373.9" y2="26.4"/><line x1="356.5" y1="49.1" x2="368.2" y2="46.4"/></g><g class="sun"><circle cx="300" cy="62" r="20"/><circle cx="300" cy="62" r="34" opacity=".5"/><circle cx="300" cy="62" r="50" opacity=".24"/></g></g>
             <path class="dr" pathLength="1" d="M70 340V180a60 60 0 0 1 120 0v160M90 340V182a40 40 0 0 1 80 0v158"/>
             <path class="dr" pathLength="1" d="M240 340V130a60 60 0 0 1 120 0v210M260 340V132a40 40 0 0 1 80 0v208"/>
             <path class="dr" pathLength="1" d="M410 340V180a60 60 0 0 1 120 0v160M430 340V182a40 40 0 0 1 80 0v158"/>
             <path class="dr" pathLength="1" d="M40 340h520M58 352h484"/>
             <path class="dr" pathLength="1" d="M276 190h48M276 208h38M276 226h48M276 244h30M276 262h44M276 280h34M276 298h46"/>
-          </svg></div></div>
+          </svg><canvas class="sparks"></canvas></div></div>
         </div>
         <div class="ch-right">
           <p class="ch-ph">Cuadernos narrativos sobre la historia, la política y la economía de <em>China, Japón y Corea.</em></p>
@@ -403,7 +417,6 @@
     <section data-theme="fuego" class="chapter ch-f tone-f" id="forja" aria-labelledby="forja-title">
       <div class="ch-stage">
         <div class="ch-left">
-          <p class="ch-tag">Volumen II · Historia</p>
           <h2 class="ch-name" id="forja-title"><a href="https://renzo34990.github.io/forja-guerra/" data-cursor="Entrar" aria-label="Entrar a Forja">Forja</a></h2>
           <div class="ch-fx"><div class="fx-box"><svg class="fx fx-f" viewBox="0 0 600 380" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><path class="dr" pathLength="1" d="M215 350 C167.4 266 265.15 185 308.5 50 C352.7 170 446.2 254 385 350 C351 365 249 365 215 350 Z"/><path class="dr" pathLength="1" d="M232 350 C193.92 282.8 272.324 218 307.48 110 C342.296 206 416.96 273.2 368 350 C340.8 362 259.2 362 232 350 Z"/><path class="dr" pathLength="1" d="M249 350 C220.44 299.6 279.396 251 306.12 170 C331.824 242 387.72 292.4 351 350 C330.6 359 269.4 359 249 350 Z"/><path class="dr" pathLength="1" d="M266 350 C246.96 316.4 286.366 284 304.42 230 C321.284 278 358.48 311.6 334 350 C320.4 356 279.6 356 266 350 Z"/><path class="dr" pathLength="1" d="M115 350 C84.2 294 139.86 240 150.2 150 C199.04 230 264.6 286 225 350 C203 360 137 360 115 350 Z"/><path class="dr" pathLength="1" d="M126 350 C101.36 305.2 145.413 262 152.576 190 C192.915 254 245.68 298.8 214 350 C196.4 358 143.6 358 126 350 Z"/><path class="dr" pathLength="1" d="M137 350 C118.52 316.4 151.203 284 155.744 230 C186.949 278 226.76 311.6 203 350 C189.8 356 150.2 356 137 350 Z"/><path class="dr" pathLength="1" d="M148 350 C135.68 327.6 157.231 306 159.704 270 C181.141 302 207.84 324.4 192 350 C183.2 354 156.8 354 148 350 Z"/><path class="dr" pathLength="1" d="M370 350 C336.4 285.6 409.36 223.5 449.2 120 C469.84 212 533.2 276.4 490 350 C466 361.5 394 361.5 370 350 Z"/><path class="dr" pathLength="1" d="M382 350 C355.12 298.48 413.949 248.8 446.896 166 C462.179 239.6 512.56 291.12 478 350 C458.8 359.2 401.2 359.2 382 350 Z"/><path class="dr" pathLength="1" d="M394 350 C373.84 311.36 418.307 274.1 443.824 212 C454.365 267.2 491.92 305.84 466 350 C451.6 356.9 408.4 356.9 394 350 Z"/><path class="dr" pathLength="1" d="M406 350 C392.56 324.24 422.435 299.4 439.984 258 C446.397 294.8 471.28 320.56 454 350 C444.4 354.6 415.6 354.6 406 350 Z"/><path class="dr" pathLength="1" d="M40 352h520"/></svg><canvas class="sparks"></canvas></div></div>
         </div>
@@ -420,14 +433,13 @@
     <section data-theme="agua" class="chapter ch-a tone-a" id="alma" aria-labelledby="alma-title">
       <div class="ch-stage">
         <div class="ch-left">
-          <p class="ch-tag">Volumen III · Pensamiento</p>
           <h2 class="ch-name" id="alma-title"><a href="https://renzo34990.github.io/alma-asia/" data-cursor="Entrar" aria-label="Entrar a Alma">Alma</a></h2>
           <div class="ch-fx"><div class="fx-box"><svg class="fx fx-a" viewBox="0 0 600 380" preserveAspectRatio="xMinYMid meet" aria-hidden="true">
             <defs><g id="almaLotus" transform="translate(300 262) scale(7.6) translate(-16 -16)" stroke-width=".2" stroke-linejoin="round" stroke-linecap="round"><path d="M16 5C22.4 9.4 22.4 17 16 22.4C9.6 17 9.6 9.4 16 5Z"/><path d="M14.2 21.6C9.4 20.6 6.4 17.2 6.2 12.2C11.2 12.4 14.4 15.6 14.2 21.6Z"/><path d="M17.8 21.6C22.6 20.6 25.6 17.2 25.8 12.2C20.8 12.4 17.6 15.6 17.8 21.6Z"/><path d="M13 22.4C8.6 23.2 4.6 21.4 2.8 17.6C7.6 16.4 11.6 18 13 22.4Z"/><path d="M19 22.4C23.4 23.2 27.4 21.4 29.2 17.6C24.4 16.4 20.4 18 19 22.4Z"/><path d="M9 27C12.8 25.6 19.2 25.6 23 27"/></g></defs>
             <g class="rp"><circle cx="300" cy="206" r="150"/><circle cx="300" cy="206" r="150"/><circle cx="300" cy="206" r="150"/><circle cx="300" cy="206" r="150"/><circle cx="300" cy="206" r="150"/></g>
             <g class="lo"><use href="#almaLotus" transform="translate(0 -52)"/></g>
             <ellipse cx="300" cy="332" rx="96" ry="9" opacity=".7"/><ellipse cx="300" cy="332" rx="170" ry="16" opacity=".4"/><ellipse cx="300" cy="332" rx="250" ry="24" opacity=".2"/>
-          </svg></div></div>
+          </svg><canvas class="sparks"></canvas></div></div>
         </div>
         <div class="ch-right">
           <p class="ch-ph">El alma de Asia: la filosofía, la religión y la tradición cultural detrás de <em>China, Japón y Corea.</em></p>
@@ -631,45 +643,63 @@
     var SM = window.TriveniSmoke;
     /* chispas de Forja: brasas que suben mientras el capítulo está en pantalla */
     function sparks(cv){
-      var c = cv.getContext('2d'), P = [], W = 0, H = 0, raf = 0, vis = false, last = 0;
-      var col = getComputedStyle(cv.closest('.chapter')).getPropertyValue('--ca').trim().split(/\s+/).join(',');
-      function size(){ var r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); W = cv.width = Math.max(2, r.width * d); H = cv.height = Math.max(2, r.height * d); }
-      function spawn(){ P.push({ x: Math.random() * W, y: H * (.85 + Math.random() * .2), v: (28 + Math.random() * 70) * (H / 400), r: (.8 + Math.random() * 2) * (H / 400), l: 0, L: 2.2 + Math.random() * 3, s: Math.random() * 6.28, a: 12 + Math.random() * 30 }); }
+      var ch = cv.closest('.chapter'), kind = ch.classList.contains('ch-f') ? 'f' : ch.classList.contains('ch-a') ? 'a' : 'n';
+      var cfg = { f: { max: 90, p: .7 }, n: { max: 50, p: .3 }, a: { max: 24, p: .1 } }[kind];
+      var c = cv.getContext('2d'), P = [], W = 0, H = 0, raf = 0, vis = false, last = 0, d = 1;
+      var col = getComputedStyle(ch).getPropertyValue('--ca').trim().split(/\s+/).join(',');
+      function size(){ var r = cv.getBoundingClientRect(); d = Math.min(devicePixelRatio || 1, 2); W = cv.width = Math.max(2, r.width * d); H = cv.height = Math.max(2, r.height * d); }
+      function spawn(){
+        var k = H / 400, R = Math.random;
+        if(kind === 'f') P.push({ x: R() * W, y: H * (.85 + R() * .2), vx: 0, vy: (34 + R() * 90) * k, r: (.9 + R() * 2.2) * k, l: 0, L: 2.2 + R() * 3, s: R() * 6.28, a: 14 + R() * 36 });
+        else if(kind === 'n') P.push({ x: -10, y: H * (.1 + R() * .85), vx: (18 + R() * 40) * k, vy: (R() * 10 - 3) * k, r: (.7 + R() * 1.6) * k, l: 0, L: 8 + R() * 6, s: R() * 6.28, a: 6 + R() * 8 });
+        else P.push({ x: W * (.15 + R() * .7), y: H * (.9 + R() * .1), vx: 0, vy: (16 + R() * 34) * k, r: (2.5 + R() * 6) * k, l: 0, L: 5 + R() * 5, s: R() * 6.28, a: 12 + R() * 22 });
+      }
       function tick(ts){
         raf = vis ? requestAnimationFrame(tick) : 0;
         var dt = Math.min(.05, (ts - last) / 1000 || .016); last = ts;
         c.clearRect(0, 0, W, H);
-        if(P.length < 70 && Math.random() < .55) spawn();
+        if(P.length < cfg.max && Math.random() < cfg.p) spawn();
         for(var i = P.length - 1; i >= 0; i--){
-          var p = P[i]; p.l += dt; p.y -= p.v * dt; p.x += Math.sin(p.l * 2 + p.s) * p.a * dt;
-          var u = p.l / p.L; if(u >= 1 || p.y < -10){ P.splice(i, 1); continue; }
-          var al = Math.sin(u * 3.1416); c.fillStyle = 'rgba(' + col + ',' + (al * .85).toFixed(3) + ')';
-          c.beginPath(); c.arc(p.x, p.y, p.r * (1 - u * .5), 0, 6.2832); c.fill();
+          var p = P[i]; p.l += dt; p.y -= p.vy * dt; p.x += p.vx * dt + Math.sin(p.l * (kind === 'a' ? 1.2 : 2) + p.s) * p.a * dt;
+          var u = p.l / p.L; if(u >= 1 || p.y < -20 || p.x > W + 20){ P.splice(i, 1); continue; }
+          var al = Math.sin(u * 3.1416);
+          if(kind === 'a'){ c.strokeStyle = 'rgba(' + col + ',' + (al * .55).toFixed(3) + ')'; c.lineWidth = 1.2 * d; c.beginPath(); c.arc(p.x, p.y, p.r * (.6 + u * .6), 0, 6.2832); c.stroke(); }
+          else { c.fillStyle = 'rgba(' + col + ',' + (al * (kind === 'n' ? .6 : .85)).toFixed(3) + ')'; c.beginPath(); c.arc(p.x, p.y, p.r * (kind === 'f' ? 1 - u * .5 : 1), 0, 6.2832); c.fill(); }
         }
       }
       size(); addEventListener('resize', size);
       if('IntersectionObserver' in window) new IntersectionObserver(function(e){ vis = e[0].isIntersecting; if(vis && !raf) raf = requestAnimationFrame(tick); }).observe(cv);
     }
-    var sp = document.querySelector('.sparks');
-    if(sp && !reduceMotion) sparks(sp);
+    document.querySelectorAll('.sparks').forEach(function(sp){ if(!reduceMotion) sparks(sp); });
+
+    /* figuras vivas: un trazo de luz recorre los contornos, las llamas titilan, y el cursor desplaza las capas con profundidad */
+    document.querySelectorAll('.chapter:not(.ch-c)').forEach(function(sec){
+      var svg = sec.querySelector('.fx'); if(!svg || reduceMotion) return;
+      var NS = 'http://www.w3.org/2000/svg', paths = [].slice.call(svg.querySelectorAll('path.dr'));
+      if(sec.classList.contains('ch-f')) paths.forEach(function(p, i){ if(p.getAttribute('d').indexOf('h520') < 0){ p.classList.add('fl'); p.style.setProperty('--d', (-(i * .37) % 2.6).toFixed(2) + 's'); } });
+      var g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'trs');
+      paths.forEach(function(p, i){ var q = p.cloneNode(false); q.setAttribute('class', 'tr' + (p.classList.contains('fl') ? ' fl' : '')); q.style.setProperty('--d', (-(i * .83)).toFixed(2) + 's'); if(p.style.getPropertyValue('--d')) q.style.setProperty('--d', p.style.getPropertyValue('--d')); q.removeAttribute('data-x'); g.appendChild(q); });
+      if(paths.length) svg.appendChild(g);
+      sec._trs = g;
+    });
 
     if(lenis){
       document.querySelectorAll('.chapter:not(.ch-c)').forEach(function(sec){
         sec.classList.add('pin');
-        var tag = sec.querySelector('.ch-tag'), nameEl = sec.querySelector('.ch-name'), fxW = sec.querySelector('.ch-fx'), phs = [].slice.call(sec.querySelectorAll('.ch-ph')), plate = sec.querySelector('.ch-plate'), cta = plate.querySelector('.cta'),
+        var nameEl = sec.querySelector('.ch-name'), fxW = sec.querySelector('.ch-fx'), phs = [].slice.call(sec.querySelectorAll('.ch-ph')), plate = sec.querySelector('.ch-plate'), cta = plate.querySelector('.cta'),
             stage = sec.querySelector('.ch-stage'), drs = [].slice.call(sec.querySelectorAll('.dr'));
-        var wName = SM.words(nameEl), wTag = SM.words(tag), wPh = phs.map(SM.words), wCta = SM.words(cta);
+        var wName = SM.words(nameEl), wPh = phs.map(SM.words), wCta = SM.words(cta);
         function inner(arr){ return arr.map(function(w){ return w.firstChild; }); }
-        gsap.set(wName.concat(wTag), SM.smokeIn({ y: 40 }));
+        gsap.set(wName, SM.smokeIn({ y: 40 }));
         wPh.forEach(function(a){ gsap.set(a, SM.smokeIn()); });
         gsap.set(fxW, { opacity: 0 }); gsap.set(drs, { strokeDashoffset: 1 });
         gsap.set(plate, { autoAlpha: 0 }); gsap.set(wCta, SM.smokeIn());
         /* entrada, por tiempo: el nombre sube en humo y el efecto se dibuja */
         gsap.timeline({ scrollTrigger: { trigger: sec, start: 'top 34%', toggleActions: 'play none none reverse' } })
-          .to(wTag, Object.assign({ duration: 1.4, stagger: { each: .05, from: 'start' } }, SM.TO), 0)
           .to(wName, Object.assign({ duration: 1.7, stagger: { each: .08, from: 'random' } }, SM.TO), .15)
           .to(fxW, { opacity: 1, duration: .8 }, .2)
           .to(drs, { strokeDashoffset: 0, duration: 2.4, stagger: .12, ease: 'power2.inOut' }, .2);
+        if(sec._trs) gsap.timeline({ scrollTrigger: { trigger: sec, start: 'top 34%', toggleActions: 'play none none reverse' } }).to(sec._trs, { opacity: 1, duration: 1.2 }, 3);
         /* scrub: frase 1 → 2 → 3, cada una se disuelve antes de la siguiente; luego la lámina */
         var tl = gsap.timeline({ scrollTrigger: { trigger: sec, start: 'top top', end: '+=600%', pin: stage, scrub: .8, anticipatePin: 1, invalidateOnRefresh: true } });
         tl.to({}, { duration: .9 });
@@ -681,6 +711,17 @@
         tl.set(plate, { autoAlpha: 1 }, '>-.2')
           .fromTo(wCta, SM.smokeIn(), Object.assign(SM.wIn(wCta, .06), { duration: 1.5 }), '<')
           .to({}, { duration: 2 });
+        /* la figura crece despacio con el scroll */
+        tl.fromTo(fxW, { scale: 1, transformOrigin: '0% 0%' }, { scale: 1.1, ease: 'none', duration: tl.duration() }, 0);
+        /* el cursor mueve las capas con profundidad */
+        if(!reduceMotion && matchMedia('(hover:hover)').matches){
+          var svgEl = sec.querySelector('.fx'), layer = sec.querySelector('.solar, .rp, .sparks');
+          sec.addEventListener('pointermove', function(e){
+            var nx = e.clientX / innerWidth * 2 - 1, ny = e.clientY / innerHeight * 2 - 1;
+            gsap.to(svgEl, { x: nx * 12, y: ny * 8, duration: 1.4, ease: 'power3.out', overwrite: 'auto' });
+            if(layer) gsap.to(layer, { x: nx * -22, y: ny * -14, duration: 1.8, ease: 'power3.out', overwrite: 'auto' });
+          });
+        }
       });
     }
   }
