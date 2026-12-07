@@ -244,21 +244,17 @@
   .ch-ph em{font-style:italic;color:rgb(var(--ca))}
   .ch-sub{display:block;margin-top:1.4em;font:500 12px/1.5 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:rgba(var(--ci),.62)}
   .ch-plate{position:relative}
-  .ch-plate .plate{margin:0}
-  .ch-plate .art{aspect-ratio:auto;height:min(58vh,520px);width:100%;clip-path:none!important}
-  .js .ch-plate .art svg,.js .ch-plate .art.in svg{transform:none}
-  .ch-plate .art > .seal{opacity:1}
-  .ch-cta-row{margin-top:clamp(14px,2.4vh,26px);text-align:center}
+  .ch-cta-row{margin:0}
+  .ch-plate .cta{font-size:clamp(15px,1.5vw,22px);letter-spacing:.14em}
   .ch-plate .cta{color:rgb(var(--ca));border-color:rgb(var(--ca))}
   @media (hover:hover){.ch-plate .cta:hover{color:#fff;border-color:#fff}}
   /* con scroll fijo: escena a pantalla completa; el nombre y el efecto a la izquierda, una frase a la vez a la derecha, y al final la lámina centrada */
   .chapter.pin .ch-stage{height:100dvh;min-height:0;padding:0;display:block}
   .chapter.pin .ch-left{position:absolute;left:var(--gutter);top:50%;transform:translateY(-50%);width:min(47vw,780px)}
   .chapter.pin .ch-right{position:absolute;right:var(--gutter);top:50%;transform:translateY(-50%);width:min(38vw,540px)}
-  .chapter.pin .ch-plate{position:absolute;left:50%;top:50%;width:min(62vw,860px);transform:translate(-50%,-50%)}
+  .chapter.pin .ch-plate{position:absolute;right:var(--gutter);top:50%;width:min(38vw,540px);transform:translateY(-50%)}
   .chapter:not(.pin) .ch-right{display:block}
   .chapter:not(.pin) .ch-ph{margin-bottom:1.2em}
-  .chapter:not(.pin) .ch-plate{max-width:760px}
   .chapter:not(.pin) .fx .dr{stroke-dashoffset:0}
 
   .plate{position:relative;margin:0;padding:0;overflow:hidden}
@@ -343,8 +339,7 @@
     .chapter.pin .ch-fx{height:24vh;margin-top:10px}
     .chapter.pin .ch-right{top:auto;bottom:9vh;transform:none;width:calc(100% - 2 * var(--gutter))}
     .ch-ph{font-size:clamp(19px,5.4vw,26px)}
-    .chapter.pin .ch-plate{width:calc(100% - 2 * var(--gutter))}
-    .ch-plate .art{height:min(46vh,420px)}
+    .chapter.pin .ch-plate{top:auto;bottom:9vh;transform:none;width:calc(100% - 2 * var(--gutter))}
     .caps-intro .display{grid-column:1 / 13}
     .caps-intro .eyebrow{display:none}
     .cap{grid-template-columns:34px 1fr;row-gap:10px}
@@ -445,21 +440,6 @@
           <p class="ch-ph">Cada afirmación remite a una <em>fuente.</em><span class="ch-sub">En línea · 47 cuadernos · 3 países</span></p>
         </div>
         <div class="ch-plate">
-          <figure class="plate"><div class="art" aria-hidden="true">
-        <div class="art-par">
-          <svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" fill="none" stroke="url(#gN)" stroke-width="1.2">
-            <defs><linearGradient id="gN" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3D08A"/><stop offset="1" stop-color="#D9533A"/></linearGradient>
-            <radialGradient id="sN" cx="50%" cy="78%" r="55%"><stop offset="0" stop-color="#E2A24A" stop-opacity=".75"/><stop offset="1" stop-color="#B8342A" stop-opacity="0"/></radialGradient></defs>
-            <rect width="600" height="400" fill="url(#sN)" stroke="none"/>
-            <path d="M110 340V170a60 60 0 0 1 120 0v170M130 340V172a40 40 0 0 1 80 0v168"/>
-            <path d="M240 340V130a60 60 0 0 1 120 0v210M260 340V132a40 40 0 0 1 80 0v208"/>
-            <path d="M370 340V170a60 60 0 0 1 120 0v170M390 340V172a40 40 0 0 1 80 0v168"/>
-            <path d="M80 340h440M96 352h408" stroke-opacity=".6"/>
-            <circle cx="300" cy="70" r="22" stroke-opacity=".8"/>
-            <path d="M300 30v-12M300 122v-30" stroke-opacity=".35"/>
-          </svg>
-        </div>
-      <span class="seal" aria-hidden="true">典</span></div><a class="plate-link" data-cursor="Entrar" href="https://renzo34990.github.io/gengis-biblioteca/index.html?desde=triveni" aria-label="Entrar a Nalanda" tabindex="-1"></a></figure>
           <p class="ch-cta-row"><a class="cta ch-cta" href="https://renzo34990.github.io/gengis-biblioteca/index.html?desde=triveni">Entrar a la biblioteca <span class="arr" aria-hidden="true">→</span></a></p>
         </div>
       </div>
@@ -477,19 +457,6 @@
           <p class="ch-ph">Cada guerra se investiga primero en sus fuentes y se narra después, con su eco en el <em>Perú.</em><span class="ch-sub">En investigación · 15 guerras · 5 actos</span></p>
         </div>
         <div class="ch-plate">
-          <figure class="plate"><div class="art" aria-hidden="true">
-        <div class="art-par">
-          <svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" fill="none" stroke="url(#gG)" stroke-width="1.2">
-            <defs><linearGradient id="gG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB27A"/><stop offset="1" stop-color="#E0793C"/></linearGradient>
-            <linearGradient id="sG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B0E0A"/><stop offset=".78" stop-color="#9A4219"/><stop offset="1" stop-color="#120A07"/></linearGradient></defs>
-            <rect width="600" height="400" fill="url(#sG)" stroke="none"/>
-            <circle cx="300" cy="120" r="52" fill="#F28F4B" fill-opacity=".9" stroke="none"/>
-            <path d="M0 330l90-70 70 40 90-90 100 100 80-60 70 50 100-60v110H0z" fill="#120A07" fill-opacity=".78" stroke="none"/>
-            <path d="M205 330V220M395 330V220M180 220h240M195 200h210M300 200v20"/>
-            <path d="M0 330h600" stroke-opacity=".7"/>
-          </svg>
-        </div>
-      <span class="seal" aria-hidden="true">鍛</span></div><a class="plate-link" data-cursor="Entrar" href="https://renzo34990.github.io/forja-guerra/" aria-label="Ver el prototipo de Forja" tabindex="-1"></a></figure>
           <p class="ch-cta-row"><a class="cta ch-cta" href="https://renzo34990.github.io/forja-guerra/">Ver el prototipo <span class="arr" aria-hidden="true">→</span></a></p>
         </div>
       </div>
@@ -500,6 +467,7 @@
           <p class="ch-tag">Volumen III · Pensamiento</p>
           <h2 class="ch-name" id="alma-title"><a href="https://renzo34990.github.io/alma-asia/" data-cursor="Entrar" aria-label="Entrar a Alma">Alma</a></h2>
           <div class="ch-fx"><div class="fx-box"><svg class="fx fx-a" viewBox="0 0 600 380" preserveAspectRatio="xMinYMid meet" aria-hidden="true">
+            <defs><g id="almaLotus" transform="translate(300 262) scale(7.6) translate(-16 -16)" stroke-width=".2" stroke-linejoin="round" stroke-linecap="round"><path d="M16 5C22.4 9.4 22.4 17 16 22.4C9.6 17 9.6 9.4 16 5Z"/><path d="M14.2 21.6C9.4 20.6 6.4 17.2 6.2 12.2C11.2 12.4 14.4 15.6 14.2 21.6Z"/><path d="M17.8 21.6C22.6 20.6 25.6 17.2 25.8 12.2C20.8 12.4 17.6 15.6 17.8 21.6Z"/><path d="M13 22.4C8.6 23.2 4.6 21.4 2.8 17.6C7.6 16.4 11.6 18 13 22.4Z"/><path d="M19 22.4C23.4 23.2 27.4 21.4 29.2 17.6C24.4 16.4 20.4 18 19 22.4Z"/><path d="M9 27C12.8 25.6 19.2 25.6 23 27"/></g></defs>
             <g class="rp"><circle cx="300" cy="206" r="150"/><circle cx="300" cy="206" r="150"/><circle cx="300" cy="206" r="150"/><circle cx="300" cy="206" r="150"/><circle cx="300" cy="206" r="150"/></g>
             <g class="lo"><use href="#almaLotus" transform="translate(0 -52)"/></g>
             <ellipse cx="300" cy="332" rx="96" ry="9" opacity=".7"/><ellipse cx="300" cy="332" rx="170" ry="16" opacity=".4"/><ellipse cx="300" cy="332" rx="250" ry="24" opacity=".2"/>
@@ -511,22 +479,6 @@
           <p class="ch-ph">Para entender por qué estas sociedades <em>deciden como deciden.</em><span class="ch-sub">En desarrollo · 15 cuadernos · 4 corrientes</span></p>
         </div>
         <div class="ch-plate">
-          <figure class="plate"><div class="art" aria-hidden="true">
-        <div class="art-par">
-          <svg viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice" fill="none" stroke="url(#gA)" stroke-width="1.2">
-            <defs><linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B8F0E0"/><stop offset="1" stop-color="#4FA898"/></linearGradient>
-            <radialGradient id="sA" cx="50%" cy="46%" r="58%"><stop offset="0" stop-color="#3F9C8B" stop-opacity=".62"/><stop offset="1" stop-color="#10090D" stop-opacity="0"/></radialGradient></defs>
-            <rect width="600" height="600" fill="#081412" stroke="none"/>
-            <rect width="600" height="600" fill="url(#sA)" stroke="none"/>
-            <circle cx="300" cy="270" r="214" stroke-opacity=".42"/>
-            <circle cx="300" cy="270" r="158" stroke-opacity=".7"/>
-            <g id="almaLotus" transform="translate(300 262) scale(7.6) translate(-16 -16)" stroke-width=".2" stroke-linejoin="round" stroke-linecap="round"><path d="M16 5C22.4 9.4 22.4 17 16 22.4C9.6 17 9.6 9.4 16 5Z"/><path d="M14.2 21.6C9.4 20.6 6.4 17.2 6.2 12.2C11.2 12.4 14.4 15.6 14.2 21.6Z"/><path d="M17.8 21.6C22.6 20.6 25.6 17.2 25.8 12.2C20.8 12.4 17.6 15.6 17.8 21.6Z"/><path d="M13 22.4C8.6 23.2 4.6 21.4 2.8 17.6C7.6 16.4 11.6 18 13 22.4Z"/><path d="M19 22.4C23.4 23.2 27.4 21.4 29.2 17.6C24.4 16.4 20.4 18 19 22.4Z"/><path d="M9 27C12.8 25.6 19.2 25.6 23 27"/></g>
-            <ellipse cx="300" cy="452" rx="96" ry="9" stroke-opacity=".6"/>
-            <ellipse cx="300" cy="452" rx="168" ry="16" stroke-opacity=".35"/>
-            <ellipse cx="300" cy="452" rx="250" ry="24" stroke-opacity=".18"/>
-          </svg>
-        </div>
-      <span class="seal" aria-hidden="true">魂</span></div><a class="plate-link" data-cursor="Entrar" href="https://renzo34990.github.io/alma-asia/" aria-label="Ver el prototipo de Alma" tabindex="-1"></a></figure>
           <p class="ch-cta-row"><a class="cta ch-cta" href="https://renzo34990.github.io/alma-asia/">Ver el prototipo <span class="arr" aria-hidden="true">→</span></a></p>
         </div>
       </div>
@@ -792,15 +744,14 @@
     if(lenis){
       document.querySelectorAll('.chapter').forEach(function(sec){
         sec.classList.add('pin');
-        var tag = sec.querySelector('.ch-tag'), nameEl = sec.querySelector('.ch-name'), fxW = sec.querySelector('.ch-fx'), fxBox = sec.querySelector('.fx-box'),
-            phs = [].slice.call(sec.querySelectorAll('.ch-ph')), plate = sec.querySelector('.ch-plate'), art = plate.querySelector('.plate'), cta = plate.querySelector('.ch-cta-row'),
+        var tag = sec.querySelector('.ch-tag'), nameEl = sec.querySelector('.ch-name'), fxW = sec.querySelector('.ch-fx'), phs = [].slice.call(sec.querySelectorAll('.ch-ph')), plate = sec.querySelector('.ch-plate'), cta = plate.querySelector('.cta'),
             stage = sec.querySelector('.ch-stage'), drs = [].slice.call(sec.querySelectorAll('.dr'));
-        var wName = SM.words(nameEl), wTag = SM.words(tag), wPh = phs.map(SM.words);
+        var wName = SM.words(nameEl), wTag = SM.words(tag), wPh = phs.map(SM.words), wCta = SM.words(cta);
         function inner(arr){ return arr.map(function(w){ return w.firstChild; }); }
         gsap.set(wName.concat(wTag), SM.smokeIn({ y: 40 }));
         wPh.forEach(function(a){ gsap.set(a, SM.smokeIn()); });
         gsap.set(fxW, { opacity: 0 }); gsap.set(drs, { strokeDashoffset: 1 });
-        gsap.set(plate, { autoAlpha: 0 }); gsap.set(art, { opacity: 0, filter: 'blur(26px)', scale: 1.08 }); gsap.set(cta, { opacity: 0, y: 14 });
+        gsap.set(plate, { autoAlpha: 0 }); gsap.set(wCta, SM.smokeIn());
         /* entrada, por tiempo: el nombre sube en humo y el efecto se dibuja */
         gsap.timeline({ scrollTrigger: { trigger: sec, start: 'top 34%', toggleActions: 'play none none reverse' } })
           .to(wTag, Object.assign({ duration: 1.4, stagger: { each: .05, from: 'start' } }, SM.TO), 0)
@@ -808,19 +759,16 @@
           .to(fxW, { opacity: 1, duration: .8 }, .2)
           .to(drs, { strokeDashoffset: 0, duration: 2.4, stagger: .12, ease: 'power2.inOut' }, .2);
         /* scrub: frase 1 → 2 → 3, cada una se disuelve antes de la siguiente; luego la lámina */
-        var tl = gsap.timeline({ scrollTrigger: { trigger: sec, start: 'top top', end: '+=700%', pin: stage, scrub: .8, anticipatePin: 1, invalidateOnRefresh: true } });
+        var tl = gsap.timeline({ scrollTrigger: { trigger: sec, start: 'top top', end: '+=600%', pin: stage, scrub: .8, anticipatePin: 1, invalidateOnRefresh: true } });
         tl.to({}, { duration: .9 });
         wPh.forEach(function(w, i){
           tl.fromTo(w, SM.smokeIn(), Object.assign(SM.wIn(w, .03), { duration: 1.4 }), i ? '>-.35' : '>')
             .to({}, { duration: 1.1 })
             .to(inner(w), Object.assign(SM.smokeOut(), { duration: 1.1, stagger: { each: .03, from: 'random' }, immediateRender: false }));
         });
-        tl.to(inner(wName).concat(inner(wTag)), Object.assign(SM.smokeOut(), { duration: 1.3, stagger: { each: .05, from: 'random' }, immediateRender: false }), '>-.1')
-          .to(fxBox, { opacity: 0, filter: 'blur(24px)', scale: 1.08, duration: 1.3, ease: 'power2.in' }, '<')
-          .set(plate, { autoAlpha: 1 }, '>-.4')
-          .to(art, { opacity: 1, filter: 'blur(0px)', scale: 1, duration: 1.8, ease: 'power2.out', immediateRender: false }, '<')
-          .to(cta, { opacity: 1, y: 0, duration: 1, immediateRender: false }, '>-.7')
-          .to({}, { duration: 1.7 });
+        tl.set(plate, { autoAlpha: 1 }, '>-.2')
+          .fromTo(wCta, SM.smokeIn(), Object.assign(SM.wIn(wCta, .06), { duration: 1.5 }), '<')
+          .to({}, { duration: 2 });
       });
     }
   }
