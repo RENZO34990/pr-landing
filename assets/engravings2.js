@@ -320,6 +320,47 @@
     return k.c;
   }
 
+
+  /* ───────────── CLUB · puente y ríos ───────────── */
+  function puente(W, H, rnd){
+    var k = prep(W, H), g = k.g, s = k.s, nz = noiseFn(rnd), i;
+    var deck = H * .5, wl = H * .8;
+    orb(g, W * .76, H * .2, 120 * s, s, 6);
+    /* colinas lejanas */
+    g.lineWidth = 1.2 * s;
+    for(i = 0; i < 9; i++){
+      g.beginPath();
+      for(var x = 0; x <= W; x += 12 * s){ var y = deck - 70 * s - nz(x / (320 * s) + i * .02, 5) * 210 * s + i * 11 * s; if(x === 0) g.moveTo(x, y); else g.lineTo(x, y); }
+      g.stroke();
+    }
+    /* cuerpo del puente */
+    g.fillStyle = '#000'; g.fillRect(0, deck - 20 * s, W, wl - deck + 20 * s);
+    g.lineWidth = 2.2 * s; g.beginPath(); g.moveTo(0, deck - 20 * s); g.lineTo(W, deck - 20 * s); g.moveTo(0, deck); g.lineTo(W, deck); g.stroke();
+    g.lineWidth = 1.2 * s; g.beginPath(); for(var b = 0; b < W; b += 22 * s){ g.moveTo(b, deck - 20 * s); g.lineTo(b, deck); } g.stroke();
+    var n = 5, span = (W + 160 * s) / n, rx = span * .36, ry = (wl - deck) * .78;
+    for(i = 0; i < n; i++){
+      var cx = -80 * s + span * (i + .5);
+      g.save(); g.beginPath(); g.ellipse(cx, wl, rx, ry, 0, Math.PI, TAU); g.lineTo(cx + rx, wl); g.lineTo(cx - rx, wl); g.closePath(); g.clip();
+      /* el arco deja ver el cielo: líneas finas y el sol de fondo */
+      g.fillStyle = '#000'; g.fillRect(cx - rx, wl - ry, rx * 2, ry);
+      g.lineWidth = 1 * s; g.beginPath(); for(var yy = wl - ry; yy < wl; yy += 12 * s){ g.moveTo(cx - rx, yy); g.lineTo(cx + rx, yy); } g.stroke();
+      g.restore();
+      g.lineWidth = 2.4 * s; g.beginPath(); g.ellipse(cx, wl, rx, ry, 0, Math.PI, TAU); g.stroke();
+      /* dovelas */
+      g.lineWidth = 1.2 * s; g.beginPath();
+      for(var a = 0; a <= 22; a++){ var an = Math.PI + a / 22 * Math.PI; g.moveTo(cx + Math.cos(an) * rx, wl + Math.sin(an) * ry); g.lineTo(cx + Math.cos(an) * (rx + 20 * s), wl + Math.sin(an) * (ry + 20 * s)); }
+      g.stroke();
+      g.beginPath(); g.ellipse(cx, wl, rx + 20 * s, ry + 20 * s, 0, Math.PI, TAU); g.stroke();
+      /* reflejo en el agua */
+      g.lineWidth = 1.3 * s; g.beginPath(); g.ellipse(cx, wl, rx, ry * .34, 0, 0, Math.PI); g.stroke();
+    }
+    /* agua */
+    g.fillStyle = '#000'; g.fillRect(0, wl + 1, W, H - wl);
+    var yw = wl + 10 * s, gap = 7 * s, ph = rnd() * 6;
+    while(yw < H){ g.lineWidth = 1.1 * s; g.beginPath(); for(var xw = 0; xw <= W; xw += 10 * s){ var wy = yw + Math.sin(xw / (70 * s) + yw / 28 + ph) * (1.5 + (yw - wl) / H * 8) * s; if(xw === 0) g.moveTo(xw, wy); else g.lineTo(xw, wy); } g.stroke(); yw += gap; gap *= 1.09; }
+    return k.c;
+  }
+  EN.add('club', [puente, function(W, H, rnd){ return EN.draw(4, W, H, (rnd() * 1e9) | 0); }]);
   EN.add('tres', [tres]);
   EN.add('tierra', [terreno, terrazas, glifos]);
   EN.add('fuego', [llamas, grietas, torbellino]);
