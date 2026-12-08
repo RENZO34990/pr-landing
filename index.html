@@ -78,7 +78,7 @@
   .topbar > *{pointer-events:auto}
 
   .chap{position:fixed;right:clamp(14px,2vw,30px);top:50%;transform:translateY(-50%);z-index:60;display:flex;flex-direction:column;gap:6px;align-items:center}
-  .chap a{font:500 italic 17px/1 var(--serif);color:color-mix(in srgb,var(--rose-light) 38%,transparent);padding:7px 6px;position:relative;transition:color .4s var(--ease-ui)}
+  .chap a{font:500 italic 17px/1 var(--serif);color:color-mix(in srgb,var(--rose-light) 38%,transparent);padding:9px 12px;position:relative;transition:color .4s var(--ease-ui)}
   .chap a::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:6px;background:var(--line)}
   .chap a:last-child::after{display:none}
   .chap a[aria-current="true"]{color:rgb(var(--sun0))}
@@ -234,7 +234,6 @@
   .fx-a .rp circle{opacity:0;animation:ripple 7.5s cubic-bezier(.2,.5,.3,1) infinite}
   .fx-a .rp circle:nth-child(2){animation-delay:1.5s}.fx-a .rp circle:nth-child(3){animation-delay:3s}.fx-a .rp circle:nth-child(4){animation-delay:4.5s}.fx-a .rp circle:nth-child(5){animation-delay:6s}
   @keyframes ripple{0%{transform:scale(.08);opacity:.85}100%{transform:scale(1);opacity:0}}
-  .fx-f path.dr{filter:drop-shadow(0 0 6px rgba(255,120,50,.45))}
   /* figuras vivas: rayos que giran, llamas que titilan, loto que respira; un trazo de luz recorre los contornos */
   .fx-n .rays{transform-box:fill-box;transform-origin:center;animation:spin 80s linear infinite}
   .fx-n .rays line{stroke-width:1;opacity:.6}
@@ -242,18 +241,21 @@
   @keyframes spin{to{transform:rotate(360deg)}}
   .fx-f path.fl{transform-box:fill-box;transform-origin:50% 100%;animation:flick 2.6s ease-in-out infinite;animation-delay:var(--d,0s)}
   @keyframes flick{0%,100%{transform:scale(1,1) skewX(0)}22%{transform:scale(.96,1.06) skewX(2.2deg)}48%{transform:scale(1.03,.95) skewX(-1.6deg)}74%{transform:scale(.98,1.04) skewX(1.2deg)}}
-  .fx-f{animation:heat 3.4s ease-in-out infinite}
-  @keyframes heat{0%,100%{filter:drop-shadow(0 0 3px rgba(255,110,40,.25))}50%{filter:drop-shadow(0 0 16px rgba(255,120,50,.6))}}
-  .fx-a .lo{transform-box:fill-box;transform-origin:50% 100%;animation:lotusFloat 7s ease-in-out infinite;filter:drop-shadow(0 0 10px rgba(108,216,202,.38))}
+  .ch-fx::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;animation:glowp 4s ease-in-out infinite}
+  .ch-f .ch-fx::before{background:radial-gradient(ellipse 60% 55% at 45% 92%,rgba(255,110,40,.34),transparent 70%)}
+  .ch-a .ch-fx::before{background:radial-gradient(ellipse 50% 60% at 50% 55%,rgba(108,216,202,.2),transparent 70%)}
+  .ch-n .ch-fx::before{background:radial-gradient(ellipse 40% 40% at 50% 14%,rgba(226,166,84,.26),transparent 70%)}
+  @keyframes glowp{0%,100%{opacity:.35}50%{opacity:1}}
+  .fx-a .lo{transform-box:fill-box;transform-origin:50% 100%;animation:lotusFloat 7s ease-in-out infinite}
   @keyframes lotusFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-10px) scale(1.04)}}
   .fx-a ellipse{transform-box:fill-box;transform-origin:center;animation:swell 5s ease-in-out infinite}
   .fx-a ellipse:nth-of-type(2){animation-delay:-1.6s}.fx-a ellipse:nth-of-type(3){animation-delay:-3.2s}
   @keyframes swell{0%,100%{transform:scale(1,1);opacity:.7}50%{transform:scale(1.09,1.5);opacity:.3}}
-  .fx .tr{stroke:rgb(var(--ci));stroke-width:2.2;stroke-dasharray:.06 .94;stroke-dashoffset:0;animation:trace 6.5s linear infinite;animation-delay:var(--d,0s);filter:drop-shadow(0 0 5px rgb(var(--ca)))}
+  .fx .tr{stroke:rgb(var(--ci));stroke-width:2.2;stroke-dasharray:.06 .94;stroke-dashoffset:0;animation:trace 6.5s linear infinite;animation-delay:var(--d,0s)}
   @keyframes trace{to{stroke-dashoffset:-1}}
   .trs{opacity:0}
   .chapter:not(.pin) .trs{opacity:1}
-  @media (prefers-reduced-motion:reduce){.fx,.fx *{animation:none!important}.trs{display:none}}
+  @media (prefers-reduced-motion:reduce){.fx,.fx *,.ch-fx::before{animation:none!important}.trs{display:none}}
   .ch-right{display:grid;max-width:34em}
   .ch-ph{grid-area:1/1;align-self:center;font:400 clamp(22px,2.5vw,40px)/1.28 var(--serif);letter-spacing:-.01em;text-wrap:balance;color:rgb(var(--ci))}
   .ch-ph em{font-style:italic;color:rgb(var(--ca))}
@@ -298,6 +300,8 @@
   .cl-l{align-items:flex-start}.cl-r{align-items:flex-end}
   .cl-side a{color:rgba(var(--ci),.8);padding:4px 0;transition:color .3s var(--ease-ui)}
   @media (hover:hover){.cl-side a:hover{color:rgb(var(--ca))}}
+  .cl-side a{display:inline-block;transition:color .3s var(--ease-ui),transform .16s var(--ease-ui)}
+  .cl-side a:active,.ch-name a:active{transform:scale(.97)}
   .cl-side a:focus-visible{outline:2px solid rgb(var(--ca));outline-offset:4px}
   .chapter.pin.ch-c .cl-a{position:absolute;left:var(--gutter);right:var(--gutter);top:50%;transform:translateY(-50%)}
   .chapter.pin.ch-c .cl-b{position:absolute;left:var(--gutter);right:var(--gutter);top:50%;transform:translateY(-50%)}
@@ -320,6 +324,7 @@
     .cl-c{grid-template-columns:1fr 1fr;row-gap:clamp(24px,5vh,44px)}
     .cl-mark{grid-column:1 / -1;grid-row:1;font-size:clamp(52px,17vw,120px)}
     .cl-l,.cl-r{grid-row:2}
+    .cl-side a{padding:13px 0;min-height:44px}
     .chapter.pin .ch-plate{top:auto;bottom:9vh;transform:none;width:calc(100% - 2 * var(--gutter))}
   }
   @media (max-width:520px){
